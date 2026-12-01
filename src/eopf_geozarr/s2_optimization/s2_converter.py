@@ -11,12 +11,14 @@ import structlog
 import xarray as xr
 import zarr
 from pydantic import TypeAdapter
+from pydantic_zarr.v2 import GroupSpec
 from pyproj import CRS
 
 from eopf_geozarr.conversion import utils
 from eopf_geozarr.conversion.geozarr import get_zarr_group
 from eopf_geozarr.data_api.s1 import Sentinel1Root
 from eopf_geozarr.data_api.s2 import Sentinel2Root
+from eopf_geozarr.zarr_io import read_documents
 
 from .s2_multiscale import (
     _AUX_MULTISCALES,
@@ -155,7 +157,7 @@ def _multiscale_paths(dt_input: xr.DataTree, datasets: Mapping[str, object]) -> 
     ]
 
 
-def add_s2_stac_assets(
+def add_s2_reflectance_stac_info(
     dt_input: xr.DataTree,
     datasets: Mapping[str, object],
     crs: CRS | None = None,
@@ -169,14 +171,11 @@ def add_s2_stac_assets(
     if not dt_input.attrs:
         return
 
-    # this can be used to add multiscale paths to the stac attributes
-    updated_stac_attrs = utils.add_multiscale_pyramids_to_stac_metadata(datasets, dt_input.attrs)
-
     # Reference the pyramid root group, not the individual levels. That
     # group carries the `multiscales` attribute, and the
     # `profile=multiscales` media-type parameter tells a consumer to look
     # for it there and resolve the levels from the convention itself.
-    stac = updated_stac_attrs.get("stac_discovery")
+    stac = dt_input.attrs.get("stac_discovery")
     if stac is None:
         return
 
@@ -243,7 +242,7 @@ def convert_s2(
 
     # Step 3: Root-level consolidation
     log.info("Step 3: Final root-level metadata consolidation")
-    add_s2_stac_assets(dt_input, datasets)
+    add_s2_reflectance_stac_info(dt_input, datasets)
     utils.updated_root_consolidation(
         dt_input=dt_input,
         output_path=output_path,
@@ -332,7 +331,7 @@ def convert_s2_optimized(
 
     # Step 3: Root-level consolidation
     log.info("Step 3: Final root-level metadata consolidation")
-    add_s2_stac_assets(dt_input, datasets, crs=crs)
+    add_s2_reflectance_stac_info(dt_input, datasets, crs=crs)
     utils.updated_root_consolidation(
         dt_input=dt_input,
         output_path=output_path,
@@ -362,11 +361,11 @@ def is_sentinel2_dataset(group: zarr.Group) -> bool:
     if group.metadata.zarr_format == 3:
         return _is_sentinel2_dataset_v3(group)
 
-    from eopf_geozarr.pyz.v2 import GroupSpec
-
     adapter = TypeAdapter(Sentinel1Root | Sentinel2Root)
     try:
-        model = adapter.validate_python(GroupSpec.from_zarr(group).model_dump())
+        model = adapter.validate_python(
+            GroupSpec.from_stored_metadata_json(read_documents(group)).model_dump()
+        )
     except ValueError as e:
         log.warning("Could not validate Sentinel-2 dataset", error=str(e))
         return False

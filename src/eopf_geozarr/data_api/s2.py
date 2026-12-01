@@ -1,7 +1,7 @@
 """
 Pydantic-zarr integrated models for Sentinel-2 EOPF Zarr data structure.
 
-Uses the new pyz.GroupSpec with TypedDict members to enforce strict structure validation.
+Uses pydantic-zarr's GroupSpec with TypedDict members to enforce strict structure validation.
 """
 
 from __future__ import annotations
@@ -14,12 +14,9 @@ from typing_extensions import TypedDict
 if TYPE_CHECKING:
     from pydantic.experimental.missing_sentinel import MISSING as MISSING
 
-from eopf_geozarr.data_api.geozarr.common import (
-    BaseDataArrayAttrs,
-    CFStandardName,
-    DatasetAttrs,
-)
-from eopf_geozarr.pyz.v2 import ArraySpec, GroupSpec
+from pydantic_zarr.v2 import ArraySpec, GroupSpec
+
+from eopf_geozarr.data_api.geozarr.common import BaseDataArrayAttrs, DatasetAttrs
 from eopf_geozarr.s2_optimization.s2_band_mapping import BAND_INFO
 
 # ============================================================================
@@ -438,7 +435,7 @@ class Sentinel2DataArrayAttrs(BaseDataArrayAttrs):
     """Extended attributes for Sentinel-2 data arrays."""
 
     long_name: str
-    standard_name: CFStandardName | str | None = None
+    standard_name: str | None = None
     units: str = "1"
 
 
