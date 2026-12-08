@@ -263,22 +263,28 @@ AWS_ENDPOINT_URL=https://objects.eodc.eu eopf-geozarr diff --anon s3://bucket/a.
 `diff` compares the metadata of two Zarr V3 stores, node by node. It reads each
 node's own `zarr.json` and never reads chunk data, so it does not show changes
 to array values. It prints the nodes that were added or removed, and for each
-changed node it prints every changed value, old and new. A subtree that was
-added or removed whole is shown as its top node.
+changed node it prints every changed value, old and new. Long values are cut
+at 160 characters. In text and Markdown output, a subtree that was added or
+removed whole is shown as its top node. A codec or chunk grid whose name
+changed is shown as one replaced object.
 
 Use it to compare the output of two converter versions on the same input.
 
-- `--format markdown` prints a table that groups changes repeated across nodes,
-  and across object keys below the same leaf (for example
+- `--format markdown` prints a table that groups changes repeated across nodes.
+  Numeric pointer segments become `*`, and so does one attribute key that
+  varies below the same leaf (for example
   `/attributes/stac_discovery/assets/*/statistics`). Each row shows the nodes
   it covers and one example change.
-- `--format json` prints an RFC 6902 JSON Patch for each changed node. Each
-  `replace` and `remove` is preceded by a `test` operation that holds the old
-  value. NaN and infinity are written as the strings `"NaN"`, `"Infinity"` and
-  `"-Infinity"`.
+- `--format json` prints an RFC 6902 JSON Patch for each changed node, and
+  lists every added and removed node. Each `replace` and `remove` is preceded
+  by a `test` operation that holds the old value. NaN and infinity are written
+  as the strings `"NaN"`, `"Infinity"` and `"-Infinity"`, so in JSON output a
+  float NaN and the string `"NaN"` look the same. Text and Markdown output
+  print the float as a bare `NaN`.
 - `--ignore POINTER` leaves out the changes whose JSON Pointer matches a
   shell-style pattern, and everything below it. Repeat it for more patterns.
-  It does not look inside a value that was added or replaced whole.
+  `*` also matches `/`. Write `/` and `~` inside a key as `~1` and `~0`. The
+  pattern does not look inside a value that was added or replaced whole.
 - `--include-consolidated` also compares the `consolidated_metadata` field of
   group documents. It is left out by default because it repeats the members'
   own documents.

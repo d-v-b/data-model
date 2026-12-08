@@ -18,6 +18,7 @@ from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Literal
 
 import fsspec
+import fsspec.utils
 
 from eopf_geozarr.conversion.fs_utils import replace_json_invalid_floats
 
@@ -33,6 +34,15 @@ ROOT = "/"
 
 # Protocols whose directory listings cannot be trusted to show every child.
 _UNLISTABLE_PROTOCOLS = frozenset({"http", "https"})
+
+# Positions in a Zarr V3 array document that hold a named configuration
+# ({"name": ..., "configuration": ...}): the chunk grid, chunk key encoding,
+# an extension data type, each codec and storage transformer, and the codecs
+# nested in a codec's configuration (sharding).
+_NAMED_CONFIGURATION = re.compile(
+    r"^(/(chunk_grid|chunk_key_encoding|data_type)"
+    r"|(/codecs|/storage_transformers|(/codecs/\d+/configuration/(codecs|index_codecs))+)/\d+)$"
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -177,10 +187,10 @@ def read_node_documents(
         Node path (``"/"`` for the root, ``"/measurements/r10m"`` for a member)
         mapped to that node's document.
     """
-    fs, root = fsspec.core.url_to_fs(url, **dict(storage_options or {}))
-    protocols = {fs.protocol} if isinstance(fs.protocol, str) else set(fs.protocol)
+    protocols = {fsspec.utils.get_protocol(part) for part in url.split("::")}
     if protocols & _UNLISTABLE_PROTOCOLS:
         raise ValueError(f"{url}: HTTP stores cannot be listed; use an s3:// or local path")
+    fs, root = fsspec.core.url_to_fs(url, **dict(storage_options or {}))
     try:
         raw = fs.cat_file(_join(root, ZARR_JSON))
     except FileNotFoundError:
@@ -225,20 +235,29 @@ def _equal(before: JSON, after: JSON) -> bool:
     return type(before) is type(after) and before == after
 
 
-def _renamed(before: dict[str, JSON], after: dict[str, JSON]) -> bool:
+def _renamed(before: dict[str, JSON], after: dict[str, JSON], pointer: str) -> bool:
     """Whether two named configurations (codecs, chunk grids, ...) differ in name."""
-    return "name" in before and "name" in after and not _equal(before["name"], after["name"])
+    return (
+        _NAMED_CONFIGURATION.match(pointer) is not None
+        and "name" in before
+        and "name" in after
+        and not _equal(before["name"], after["name"])
+    )
 
 
 def diff_json(before: JSON, after: JSON, pointer: str = "") -> list[PatchOperation]:
     """Return an RFC 6902 patch that turns ``before`` into ``after``.
 
-    Objects are compared key by key, except that an object whose ``name``
-    changed (a Zarr codec, chunk grid or other named configuration) is
-    replaced whole. Arrays of the same length are compared element by element.
+    Objects are compared key by key, except that a named configuration of a
+    Zarr V3 array document (a codec, the chunk grid, ...) is replaced whole
+    when its ``name`` changes. Arrays of the same length are compared element by element.
     An array whose length changed is replaced whole.
     """
-    if isinstance(before, dict) and isinstance(after, dict) and not _renamed(before, after):
+    if (
+        isinstance(before, dict)
+        and isinstance(after, dict)
+        and not _renamed(before, after, pointer)
+    ):
         removed = [
             PatchOperation("remove", f"{pointer}/{_escape(key)}", old=before[key])
             for key in sorted(before.keys() - after.keys())
@@ -363,8 +382,15 @@ def _subtree_tops(changes: Sequence[NodeChange]) -> list[tuple[NodeChange, int]]
 
 
 def _short(value: JSON, limit: int = 160) -> str:
-    text = json.dumps(replace_json_invalid_floats(value), sort_keys=True)
+    # Non-finite floats print as bare NaN / Infinity, unlike the strings "NaN" / "Infinity".
+    text = json.dumps(value, sort_keys=True)
     return text if len(text) <= limit else text[: limit - 3] + "..."
+
+
+def _below(folded: int) -> str:
+    if not folded:
+        return ""
+    return "1 node below" if folded == 1 else f"{folded} nodes below"
 
 
 def _describe(op: PatchOperation) -> str:
@@ -381,8 +407,9 @@ class SummaryRow:
 
     For added and removed nodes, ``pointer`` is the node type and ``example``
     counts the nodes folded into each subtree. For changed nodes, ``change``
-    is the patch operation and ``pointer`` is a pattern: array indices and
-    object keys that vary below a common leaf become ``*``.
+    is the patch operation and ``pointer`` is a pattern: numeric segments (array
+    indices, or object keys made of digits) become ``*``, and so does one
+    attribute key that varies below a common leaf.
     """
 
     change: str
@@ -396,15 +423,20 @@ _INDEX = re.compile(r"(?<=/)\d+(?=/|$)")
 
 
 def _merge_varying_keys(rows: dict[tuple[str, str], SummaryRow]) -> None:
-    """Merge rows whose pointers differ in exactly one segment that is not the last."""
+    """Merge rows whose pointers differ in one attribute key that is not the last segment.
+
+    Only keys below ``/attributes`` are merged, since the other fields of a
+    Zarr document each mean something different. A pointer that already holds
+    a ``*`` is not merged again, so each row has at most one merged key.
+    """
     depth = max((pointer.count("/") for _, pointer in rows), default=0)
-    for position in range(depth - 1, 0, -1):
+    for position in range(depth - 1, 1, -1):
         groups: dict[tuple[str, str], list[tuple[str, str]]] = {}
         for kind, pointer in rows:
             segments = pointer.split("/")
             if kind in ("added", "removed") or len(segments) <= position + 1:
                 continue
-            if segments[position] == "*":
+            if segments[1] != "attributes" or "*" in segments:
                 continue
             segments[position] = "*"
             groups.setdefault((kind, "/".join(segments)), []).append((kind, pointer))
@@ -436,13 +468,15 @@ def summarize(changes: Sequence[NodeChange]) -> list[SummaryRow]:
             if change.path not in row.nodes:
                 row.nodes.append(change.path)
             if op is None:
-                row.example = row.example or (f"{folded} nodes below" if folded else "")
+                row.example = row.example or _below(folded)
                 row.pointers.add(change.path)
             else:
                 row.example = row.example or _describe(op)
                 row.pointers.add(op.path)
     _merge_varying_keys(rows)
-    return sorted(rows.values(), key=lambda r: (-len(r.nodes), -len(r.pointers), r.pointer))
+    return sorted(
+        rows.values(), key=lambda r: (-len(r.nodes), -len(r.pointers), r.pointer, r.change)
+    )
 
 
 def format_changes(changes: Sequence[NodeChange]) -> str:
@@ -452,7 +486,7 @@ def format_changes(changes: Sequence[NodeChange]) -> str:
     """
     lines: list[str] = []
     for change, folded in _subtree_tops(changes):
-        below = f", {folded} nodes below" if folded else ""
+        below = f", {_below(folded)}" if folded else ""
         if change.change == "added":
             lines.append(f"+ {change.path} ({change.node_type}{below})")
         elif change.change == "removed":

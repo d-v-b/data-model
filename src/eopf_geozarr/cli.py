@@ -1097,6 +1097,7 @@ def diff_command(args: argparse.Namespace) -> None:
         Command line arguments
     """
     import json
+    import os
 
     from eopf_geozarr.store_diff import diff_stores, format_changes, format_summary
 
@@ -1115,16 +1116,25 @@ def diff_command(args: argparse.Namespace) -> None:
             ignore=args.ignore,
             include_consolidated=args.include_consolidated,
         )
+        if args.format == "json":
+            output = json.dumps([change.to_json() for change in changes], indent=2, allow_nan=False)
+        elif args.format == "markdown":
+            output = format_summary(changes)
+        else:
+            output = format_changes(changes)
     except Exception as e:
-        # Exit 1 means "the stores differ", so any failure to read must exit 2.
+        # Exit 1 means "the stores differ", so any other failure must exit 2.
         print(f"error: {type(e).__name__}: {e}", file=sys.stderr)
         sys.exit(2)
 
-    if args.format == "json":
-        print(json.dumps([change.to_json() for change in changes], indent=2, allow_nan=False))
-    elif changes:
-        print(format_summary(changes) if args.format == "markdown" else format_changes(changes))
-    sys.exit(1 if changes else 0)
+    code = 1 if changes else 0
+    try:
+        if output:
+            print(output, flush=True)
+    except BrokenPipeError:
+        # The reader (e.g. `head`) closed the pipe; the exit code still reports the result.
+        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+    sys.exit(code)
 
 
 # =============================================================================

@@ -58,20 +58,49 @@ if TYPE_CHECKING:
         ({"a": {"b": 1}}, {"a": [1]}, [PatchOperation("replace", "/a", [1], old={"b": 1})]),
         ({"a": None}, {"a": 0}, [PatchOperation("replace", "/a", 0, old=None)]),
         (
-            {"c": {"name": "x", "configuration": {"k": 1}}},
-            {"c": {"name": "x", "configuration": {"k": 2}}},
-            [PatchOperation("replace", "/c/configuration/k", 2, old=1)],
+            {"codecs": [{"name": "x", "configuration": {"k": 1}}]},
+            {"codecs": [{"name": "x", "configuration": {"k": 2}}]},
+            [PatchOperation("replace", "/codecs/0/configuration/k", 2, old=1)],
         ),
         (
-            {"c": {"name": "x", "configuration": {"k": 1}}},
-            {"c": {"name": "y", "configuration": {"k": 1}}},
+            {"codecs": [{"name": "x", "configuration": {"k": 1}}]},
+            {"codecs": [{"name": "y", "configuration": {"k": 1}}]},
             [
                 PatchOperation(
                     "replace",
-                    "/c",
+                    "/codecs/0",
                     {"name": "y", "configuration": {"k": 1}},
                     old={"name": "x", "configuration": {"k": 1}},
                 )
+            ],
+        ),
+        (
+            {"codecs": [{"configuration": {"codecs": [{"name": "zstd"}]}}]},
+            {"codecs": [{"configuration": {"codecs": [{"name": "gzip"}]}}]},
+            [
+                PatchOperation(
+                    "replace",
+                    "/codecs/0/configuration/codecs/0",
+                    {"name": "gzip"},
+                    old={"name": "zstd"},
+                )
+            ],
+        ),
+        (
+            {"chunk_grid": {"name": "regular"}},
+            {"chunk_grid": {"name": "rectilinear"}},
+            [
+                PatchOperation(
+                    "replace", "/chunk_grid", {"name": "rectilinear"}, old={"name": "regular"}
+                )
+            ],
+        ),
+        (
+            {"attributes": {"name": "P1", "other": 2}},
+            {"attributes": {"name": "P2", "other": 3}},
+            [
+                PatchOperation("replace", "/attributes/name", "P2", old="P1"),
+                PatchOperation("replace", "/attributes/other", 3, old=2),
             ],
         ),
     ],
@@ -145,16 +174,27 @@ def test_summarize_and_format() -> None:
         NodeChange("/d", "removed", "group"),
         NodeChange("/d/e", "removed", "group"),
         NodeChange("/d/e/f", "removed", "array"),
-        NodeChange("/g", "removed", "array"),
+        NodeChange("/g", "removed", "group"),
+        NodeChange("/g/h", "removed", "array"),
+        NodeChange(
+            "/i",
+            "changed",
+            "array",
+            (
+                PatchOperation("replace", "/dimension_names/0", "lat", old="y"),
+                PatchOperation("replace", "/fill_value", "NaN", old=math.nan),
+            ),
+        ),
     ]
     rows = summarize(changes)
     assert [(r.change, r.pointer, len(r.pointers), r.nodes, r.example) for r in rows] == [
         ("replace", "/shape/*", 2, ["/a", "/b"], "2 -> 3"),
+        ("removed", "group", 2, ["/d", "/g"], "2 nodes below"),
         ("remove", "/attributes/assets/*/statistics", 3, ["/"], 'was {"mean": 1}'),
         ("remove", "/attributes/proj:code", 1, ["/"], 'was "EPSG:4326"'),
+        ("replace", "/dimension_names/*", 1, ["/i"], '"y" -> "lat"'),
+        ("replace", "/fill_value", 1, ["/i"], 'NaN -> "NaN"'),
         ("added", "array", 1, ["/c"], ""),
-        ("removed", "array", 1, ["/g"], ""),
-        ("removed", "group", 1, ["/d"], "2 nodes below"),
     ]
     assert format_changes(changes).splitlines() == [
         "~ / (group)",
@@ -168,7 +208,10 @@ def test_summarize_and_format() -> None:
         "    replace /shape/1 4 -> 3",
         "+ /c (array)",
         "- /d (group, 2 nodes below)",
-        "- /g (array)",
+        "- /g (group, 1 node below)",
+        "~ /i (array)",
+        '    replace /dimension_names/0 "y" -> "lat"',
+        '    replace /fill_value NaN -> "NaN"',
     ]
     assert format_summary(changes).splitlines()[2] == (
         "| replace | `/shape/*` | 2 | `/a`, `/b` | 2 -> 3 |"
@@ -229,9 +272,12 @@ def test_read_node_documents_rejects_store_without_root_metadata(tmp_path: Path)
         read_node_documents(str(tmp_path))
 
 
-def test_read_node_documents_rejects_http() -> None:
+@pytest.mark.parametrize(
+    "url", ["https://example.com/s.zarr", "simplecache::http://example.com/s.zarr"]
+)
+def test_read_node_documents_rejects_http(url: str) -> None:
     with pytest.raises(ValueError, match="HTTP stores cannot be listed"):
-        read_node_documents("https://example.com/s.zarr")
+        read_node_documents(url)
 
 
 def test_read_node_documents_rejects_non_v3_document(tmp_path: Path) -> None:
