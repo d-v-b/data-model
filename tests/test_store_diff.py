@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import math
+import shutil
 import sys
 from typing import TYPE_CHECKING
 
@@ -318,6 +319,17 @@ def test_read_node_documents_reads_fsspec_urls() -> None:
     ]
 
 
+def test_read_node_documents_reads_archives(tmp_path: Path) -> None:
+    _write_store(tmp_path / "s.zarr", attrs={}, shape=4)
+    archive = shutil.make_archive(str(tmp_path / "a"), "zip", tmp_path / "s.zarr")
+    assert sorted(read_node_documents(f"zip://::file://{archive}")) == [
+        "/",
+        "/child",
+        "/child/values",
+        "/top",
+    ]
+
+
 def test_read_node_documents_skips_directories_without_metadata(tmp_path: Path) -> None:
     _write_store(tmp_path / "s.zarr", attrs={}, shape=4)
     (tmp_path / "s.zarr" / "child" / "stray").mkdir()
@@ -330,16 +342,18 @@ def test_read_node_documents_rejects_store_without_root_metadata(tmp_path: Path)
 
 
 @pytest.mark.parametrize(
-    "url",
+    ("url", "options"),
     [
-        "https://example.com/s.zarr",
-        "simplecache::http://example.com/s.zarr",
-        "blockcache::https://example.com/s.zarr",
+        ("https://example.com/s.zarr", {}),
+        ("simplecache::http://example.com/s.zarr", {}),
+        ("blockcache::https://example.com/s.zarr", {}),
+        ("dir::https://example.com/s.zarr", {}),
+        ("simplecache://example.com/s.zarr", {"target_protocol": "https"}),
     ],
 )
-def test_read_node_documents_rejects_http(url: str) -> None:
+def test_read_node_documents_rejects_http(url: str, options: dict[str, object]) -> None:
     with pytest.raises(ValueError, match="HTTP stores cannot be listed"):
-        read_node_documents(url)
+        read_node_documents(url, storage_options=options)
 
 
 def test_read_node_documents_rejects_non_v3_document(tmp_path: Path) -> None:

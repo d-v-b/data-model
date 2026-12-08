@@ -33,8 +33,6 @@ ROOT = "/"
 
 # Protocols whose directory listings cannot be trusted to show every child.
 _UNLISTABLE_PROTOCOLS = frozenset({"http", "https"})
-# Chained-URL wrappers that list through the filesystem they wrap.
-_PASS_THROUGH_PROTOCOLS = frozenset({"simplecache", "filecache", "blockcache", "cached"})
 
 # Positions in a Zarr V3 array document that hold a named configuration
 # ({"name": ..., "configuration": ...}): the chunk grid, chunk key encoding,
@@ -42,9 +40,9 @@ _PASS_THROUGH_PROTOCOLS = frozenset({"simplecache", "filecache", "blockcache", "
 # nested in a codec's configuration (sharding, at any depth). The same
 # positions in a member document inside consolidated metadata also count.
 _NAMED_CONFIGURATION = re.compile(
-    r"^(/consolidated_metadata/metadata/[^/]+)?"
+    r"(/consolidated_metadata/metadata/[^/]+)?"
     r"(/(chunk_grid|chunk_key_encoding|data_type)"
-    r"|/(storage_transformers|codecs(/\d+/configuration/(codecs|index_codecs))*)/\d+)$"
+    r"|/(storage_transformers|codecs(/\d+/configuration/(codecs|index_codecs))*)/\d+)"
 )
 
 
@@ -110,11 +108,31 @@ class NodeChange:
 
 
 def _join(root: str, relative: str) -> str:
-    return f"{root.rstrip('/')}/{relative}" if relative else root.rstrip("/")
+    # An archive filesystem's root is "", where paths take no leading slash.
+    if not root or not relative:
+        return relative or root.rstrip("/") or root
+    return f"{root.rstrip('/')}/{relative}"
 
 
 def _node_path(relative: str) -> str:
     return "/" + relative if relative else ROOT
+
+
+def _listed_protocols(fs: AbstractFileSystem) -> set[str]:
+    """Return the protocols of the filesystem that answers directory listings.
+
+    Wrappers such as caches (``simplecache::``), ``dir::`` and the async
+    wrapper list through the filesystem they wrap, so they are unwrapped.
+    Archive filesystems such as ``zip://`` list their own entries.
+    """
+    inner: object = fs
+    while True:
+        wrapped = getattr(inner, "fs", None) or getattr(inner, "sync_fs", None)
+        if wrapped is None or wrapped is inner:
+            break
+        inner = wrapped
+    protocol = getattr(inner, "protocol", ())
+    return {protocol} if isinstance(protocol, str) else set(protocol)
 
 
 def _parse_document(raw: bytes, node: str, *, include_consolidated: bool) -> dict[str, JSON]:
@@ -190,18 +208,9 @@ def read_node_documents(
         Node path (``"/"`` for the root, ``"/measurements/r10m"`` for a member)
         mapped to that node's document.
     """
-    # The first part of a chained URL that is not a cache wrapper is the one listed.
-    listed = next(
-        (
-            protocol
-            for protocol in (part.split("://", 1)[0].lower() for part in url.split("::"))
-            if protocol not in _PASS_THROUGH_PROTOCOLS
-        ),
-        None,
-    )
-    if listed in _UNLISTABLE_PROTOCOLS:
-        raise ValueError(f"{url}: HTTP stores cannot be listed; use an s3:// or local path")
     fs, root = fsspec.core.url_to_fs(url, **dict(storage_options or {}))
+    if _listed_protocols(fs) & _UNLISTABLE_PROTOCOLS:
+        raise ValueError(f"{url}: HTTP stores cannot be listed; use an s3:// or local path")
     try:
         raw = fs.cat_file(_join(root, ZARR_JSON))
     except FileNotFoundError:
@@ -249,7 +258,7 @@ def _equal(before: JSON, after: JSON) -> bool:
 def _renamed(before: dict[str, JSON], after: dict[str, JSON], pointer: str) -> bool:
     """Whether two named configurations (codecs, chunk grids, ...) differ in name."""
     return (
-        _NAMED_CONFIGURATION.match(pointer) is not None
+        _NAMED_CONFIGURATION.fullmatch(pointer) is not None
         and "name" in before
         and "name" in after
         and not _equal(before["name"], after["name"])
