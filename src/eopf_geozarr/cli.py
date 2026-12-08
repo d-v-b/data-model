@@ -1084,6 +1084,59 @@ def validate_command(args: argparse.Namespace) -> None:
     log.info("\nDataset is compliant with the GeoZarr minispec")
 
 
+def diff_command(args: argparse.Namespace) -> None:
+    """
+    Compare the per-node Zarr metadata of two stores.
+
+    Prints the differences and exits with status 0 when the stores have the
+    same metadata, 1 when they differ, and 2 when a store cannot be read.
+
+    Parameters
+    ----------
+    args : argparse.Namespace
+        Command line arguments
+    """
+    import json
+    import os
+
+    from eopf_geozarr.store_diff import diff_stores, format_changes, format_summary
+
+    def options(path: str) -> dict[str, Any] | None:
+        storage_options = (
+            get_storage_options(path, anon=True) if args.anon else get_storage_options(path)
+        )
+        return cast("dict[str, Any] | None", storage_options)
+
+    try:
+        changes = diff_stores(
+            args.before,
+            args.after,
+            before_options=options(args.before),
+            after_options=options(args.after),
+            ignore=args.ignore,
+            include_consolidated=args.include_consolidated,
+        )
+        if args.format == "json":
+            output = json.dumps([change.to_json() for change in changes], indent=2, allow_nan=False)
+        elif args.format == "markdown":
+            output = format_summary(changes)
+        else:
+            output = format_changes(changes)
+    except Exception as e:
+        # Exit 1 means "the stores differ", so any other failure must exit 2.
+        print(f"error: {type(e).__name__}: {e}", file=sys.stderr)
+        sys.exit(2)
+
+    code = 1 if changes else 0
+    try:
+        if output:
+            print(output, flush=True)
+    except BrokenPipeError:
+        # The reader (e.g. `head`) closed the pipe; the exit code still reports the result.
+        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+    sys.exit(code)
+
+
 # =============================================================================
 # S1 Ingestion Commands
 # =============================================================================
@@ -1290,6 +1343,41 @@ def create_parser() -> argparse.ArgumentParser:
     validate_parser.add_argument("input_path", type=str, help="Path to dataset to validate")
     validate_parser.add_argument("--verbose", action="store_true", help="Enable verbose output")
     validate_parser.set_defaults(func=validate_command)
+
+    # Diff command
+    diff_parser = subparsers.add_parser(
+        "diff", help="Compare the per-node Zarr metadata of two stores"
+    )
+    diff_parser.add_argument("before", type=str, help="Path or URL of the first store")
+    diff_parser.add_argument("after", type=str, help="Path or URL of the second store")
+    diff_parser.add_argument(
+        "--ignore",
+        action="append",
+        default=[],
+        metavar="POINTER",
+        help=(
+            "Shell-style pattern for JSON Pointers to leave out, e.g. "
+            "'/attributes/processing_history'. Repeatable."
+        ),
+    )
+    diff_parser.add_argument(
+        "--format",
+        choices=["text", "json", "markdown"],
+        default="text",
+        help=(
+            "text: every change, node by node; json: RFC 6902 patches; "
+            "markdown: a table of changes grouped across nodes and keys"
+        ),
+    )
+    diff_parser.add_argument(
+        "--include-consolidated",
+        action="store_true",
+        help="Also compare the consolidated_metadata field of group documents",
+    )
+    diff_parser.add_argument(
+        "--anon", action="store_true", help="Read S3 stores without credentials"
+    )
+    diff_parser.set_defaults(func=diff_command)
 
     # Add S2 optimization commands
     add_s2_optimization_commands(subparsers)

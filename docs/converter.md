@@ -252,6 +252,50 @@ when the store is not compliant.
     root metadata with
     `eopf_geozarr.conversion.utils.write_store_geo_metadata`.
 
+## `diff`
+
+```bash
+eopf-geozarr diff before.zarr after.zarr
+eopf-geozarr diff --format markdown --ignore '/attributes/processing_history' before.zarr after.zarr
+AWS_ENDPOINT_URL=https://objects.eodc.eu eopf-geozarr diff --anon s3://bucket/a.zarr s3://bucket/b.zarr
+```
+
+`diff` compares the metadata of two Zarr V3 stores, node by node. It reads each
+node's own `zarr.json` and never reads chunk data, so it does not show changes
+to array values. It prints the nodes that were added or removed, and for each
+changed node it prints every changed value, old and new. In text and Markdown
+output, long values are cut at 160 characters, and a subtree that was added or
+removed whole is shown as its top node. A codec, chunk grid, chunk key
+encoding, data type or storage transformer whose name changed is shown as one
+replaced object.
+
+Use it to compare the output of two converter versions on the same input.
+
+- `--format markdown` prints a table that groups changes repeated across nodes.
+  Numeric pointer segments become `*`, and so does one attribute key that
+  varies below the same leaf (for example
+  `/attributes/stac_discovery/assets/*/statistics`). Each row shows the nodes
+  it covers and one example change.
+- `--format json` prints an RFC 6902 JSON Patch for each changed node, and
+  lists every added and removed node. Each `replace` and `remove` is preceded
+  by a `test` operation that holds the old value. NaN and infinity are written
+  as the strings `"NaN"`, `"Infinity"` and `"-Infinity"`, so in JSON output a
+  float NaN and the string `"NaN"` look the same. Text and Markdown output
+  print the float as a bare `NaN`.
+- `--ignore POINTER` leaves out the changes whose JSON Pointer matches a
+  shell-style pattern, and everything below it. Repeat it for more patterns.
+  `*` also matches `/`. Write `/` and `~` inside a key as `~1` and `~0`. The
+  pattern does not look inside a value that was added or replaced whole.
+- `--include-consolidated` also compares the `consolidated_metadata` field of
+  group documents. It is left out by default because it repeats the members'
+  own documents.
+- `--anon` reads S3 stores without credentials.
+
+Stores must be local paths or fsspec URLs that can be listed, such as `s3://`.
+HTTP URLs are refused, also behind a wrapper such as `simplecache::`. The
+command exits with 0 when the metadata is the same, 1 when it differs and 2
+when a store cannot be read.
+
 ## `info`
 
 ```bash
