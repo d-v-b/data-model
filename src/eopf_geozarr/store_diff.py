@@ -18,7 +18,6 @@ from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Literal
 
 import fsspec
-import fsspec.utils
 
 from eopf_geozarr.conversion.fs_utils import replace_json_invalid_floats
 
@@ -34,14 +33,18 @@ ROOT = "/"
 
 # Protocols whose directory listings cannot be trusted to show every child.
 _UNLISTABLE_PROTOCOLS = frozenset({"http", "https"})
+# Chained-URL wrappers that list through the filesystem they wrap.
+_PASS_THROUGH_PROTOCOLS = frozenset({"simplecache", "filecache", "blockcache", "cached"})
 
 # Positions in a Zarr V3 array document that hold a named configuration
 # ({"name": ..., "configuration": ...}): the chunk grid, chunk key encoding,
 # an extension data type, each codec and storage transformer, and the codecs
-# nested in a codec's configuration (sharding).
+# nested in a codec's configuration (sharding, at any depth). The same
+# positions in a member document inside consolidated metadata also count.
 _NAMED_CONFIGURATION = re.compile(
-    r"^(/(chunk_grid|chunk_key_encoding|data_type)"
-    r"|(/codecs|/storage_transformers|(/codecs/\d+/configuration/(codecs|index_codecs))+)/\d+)$"
+    r"^(/consolidated_metadata/metadata/[^/]+)?"
+    r"(/(chunk_grid|chunk_key_encoding|data_type)"
+    r"|/(storage_transformers|codecs(/\d+/configuration/(codecs|index_codecs))*)/\d+)$"
 )
 
 
@@ -187,8 +190,16 @@ def read_node_documents(
         Node path (``"/"`` for the root, ``"/measurements/r10m"`` for a member)
         mapped to that node's document.
     """
-    protocols = {fsspec.utils.get_protocol(part) for part in url.split("::")}
-    if protocols & _UNLISTABLE_PROTOCOLS:
+    # The first part of a chained URL that is not a cache wrapper is the one listed.
+    listed = next(
+        (
+            protocol
+            for protocol in (part.split("://", 1)[0].lower() for part in url.split("::"))
+            if protocol not in _PASS_THROUGH_PROTOCOLS
+        ),
+        None,
+    )
+    if listed in _UNLISTABLE_PROTOCOLS:
         raise ValueError(f"{url}: HTTP stores cannot be listed; use an s3:// or local path")
     fs, root = fsspec.core.url_to_fs(url, **dict(storage_options or {}))
     try:

@@ -87,6 +87,46 @@ if TYPE_CHECKING:
             ],
         ),
         (
+            {
+                "codecs": [
+                    {
+                        "configuration": {
+                            "codecs": [{"configuration": {"index_codecs": [{"name": "crc32c"}]}}]
+                        }
+                    }
+                ]
+            },
+            {
+                "codecs": [
+                    {
+                        "configuration": {
+                            "codecs": [{"configuration": {"index_codecs": [{"name": "zstd"}]}}]
+                        }
+                    }
+                ]
+            },
+            [
+                PatchOperation(
+                    "replace",
+                    "/codecs/0/configuration/codecs/0/configuration/index_codecs/0",
+                    {"name": "zstd"},
+                    old={"name": "crc32c"},
+                )
+            ],
+        ),
+        (
+            {"consolidated_metadata": {"metadata": {"a": {"codecs": [{"name": "zstd"}]}}}},
+            {"consolidated_metadata": {"metadata": {"a": {"codecs": [{"name": "gzip"}]}}}},
+            [
+                PatchOperation(
+                    "replace",
+                    "/consolidated_metadata/metadata/a/codecs/0",
+                    {"name": "gzip"},
+                    old={"name": "zstd"},
+                )
+            ],
+        ),
+        (
             {"chunk_grid": {"name": "regular"}},
             {"chunk_grid": {"name": "rectilinear"}},
             [
@@ -219,6 +259,23 @@ def test_summarize_and_format() -> None:
     assert format_summary([]) == ""
 
 
+def test_summarize_merges_one_attribute_key_per_row() -> None:
+    def remove(*pointers: str) -> NodeChange:
+        ops = tuple(PatchOperation("remove", pointer, old=1) for pointer in pointers)
+        return NodeChange("/", "changed", "group", ops)
+
+    nested = remove("/attributes/a/x/s", "/attributes/a/y/s", "/attributes/b/x/s")
+    assert sorted(r.pointer for r in summarize([nested])) == [
+        "/attributes/a/*/s",
+        "/attributes/b/x/s",
+    ]
+    outside = remove("/consolidated_metadata/metadata/a/k", "/consolidated_metadata/metadata/b/k")
+    assert sorted(r.pointer for r in summarize([outside])) == [
+        "/consolidated_metadata/metadata/a/k",
+        "/consolidated_metadata/metadata/b/k",
+    ]
+
+
 def _write_store(path: Path, *, attrs: dict[str, JSON], shape: int) -> None:
     root = zarr.create_group(str(path), attributes=attrs)
     child = root.create_group("child")
@@ -273,7 +330,12 @@ def test_read_node_documents_rejects_store_without_root_metadata(tmp_path: Path)
 
 
 @pytest.mark.parametrize(
-    "url", ["https://example.com/s.zarr", "simplecache::http://example.com/s.zarr"]
+    "url",
+    [
+        "https://example.com/s.zarr",
+        "simplecache::http://example.com/s.zarr",
+        "blockcache::https://example.com/s.zarr",
+    ],
 )
 def test_read_node_documents_rejects_http(url: str) -> None:
     with pytest.raises(ValueError, match="HTTP stores cannot be listed"):

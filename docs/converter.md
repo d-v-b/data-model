@@ -263,8 +263,8 @@ AWS_ENDPOINT_URL=https://objects.eodc.eu eopf-geozarr diff --anon s3://bucket/a.
 `diff` compares the metadata of two Zarr V3 stores, node by node. It reads each
 node's own `zarr.json` and never reads chunk data, so it does not show changes
 to array values. It prints the nodes that were added or removed, and for each
-changed node it prints every changed value, old and new. Long values are cut
-at 160 characters. In text and Markdown output, a subtree that was added or
+changed node it prints every changed value, old and new. In text and Markdown
+output, long values are cut at 160 characters, and a subtree that was added or
 removed whole is shown as its top node. A codec or chunk grid whose name
 changed is shown as one replaced object.
 
@@ -291,7 +291,7 @@ Use it to compare the output of two converter versions on the same input.
 - `--anon` reads S3 stores without credentials.
 
 Stores must be local paths or fsspec URLs that can be listed, such as `s3://`.
-HTTP URLs are refused. The command exits with 0 when the metadata is the same,
+HTTP URLs are refused, also behind a cache wrapper such as `simplecache::`. The command exits with 0 when the metadata is the same,
 1 when it differs and 2 when a store cannot be read.
 
 ## `info`
