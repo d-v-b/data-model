@@ -14,14 +14,15 @@ import fnmatch
 import json
 import math
 import re
-from collections import Counter
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Literal
 
 import fsspec
 
+from eopf_geozarr.conversion.fs_utils import replace_json_invalid_floats
+
 if TYPE_CHECKING:
-    from collections.abc import Iterable, Mapping, Sequence
+    from collections.abc import Mapping, Sequence
 
     from fsspec import AbstractFileSystem
 
@@ -30,23 +31,36 @@ type JSON = bool | int | float | str | list[JSON] | dict[str, JSON] | None
 ZARR_JSON = "zarr.json"
 ROOT = "/"
 
+# Protocols whose directory listings cannot be trusted to show every child.
+_UNLISTABLE_PROTOCOLS = frozenset({"http", "https"})
+
 
 @dataclass(frozen=True, slots=True)
 class PatchOperation:
-    """One RFC 6902 operation.
+    """One RFC 6902 operation, plus the value it replaces or removes.
 
-    ``value`` is ignored for ``remove`` operations.
+    ``value`` is the new value, ignored for ``remove``. ``old`` is the value in
+    the first document, ignored for ``add``.
     """
 
     op: Literal["add", "remove", "replace"]
     path: str
     value: JSON = None
+    old: JSON = None
 
-    def to_json(self) -> dict[str, JSON]:
-        """Return the operation as an RFC 6902 JSON object."""
+    def to_json(self) -> list[dict[str, JSON]]:
+        """Return the operation as RFC 6902 JSON objects.
+
+        A ``replace`` or ``remove`` is preceded by a ``test`` operation that
+        holds the old value, so the patch shows what changed and fails to apply
+        to a document that does not hold that value.
+        """
+        if self.op == "add":
+            return [{"op": "add", "path": self.path, "value": self.value}]
+        test: dict[str, JSON] = {"op": "test", "path": self.path, "value": self.old}
         if self.op == "remove":
-            return {"op": self.op, "path": self.path}
-        return {"op": self.op, "path": self.path, "value": self.value}
+            return [test, {"op": "remove", "path": self.path}]
+        return [test, {"op": "replace", "path": self.path, "value": self.value}]
 
 
 @dataclass(frozen=True, slots=True)
@@ -63,13 +77,23 @@ class NodeChange:
     patch: tuple[PatchOperation, ...] = ()
 
     def to_json(self) -> dict[str, JSON]:
-        """Return the change as a JSON object."""
-        return {
+        """Return the change as a JSON object with an RFC 6902 patch.
+
+        NaN and infinite values are written as the strings ``"NaN"``,
+        ``"Infinity"`` and ``"-Infinity"``, as Zarr V3 encodes them, so the
+        output is strict JSON.
+        """
+        patch: list[JSON] = [item for op in self.patch for item in op.to_json()]
+        document: dict[str, JSON] = {
             "path": self.path,
             "change": self.change,
             "node_type": self.node_type,
-            "patch": [op.to_json() for op in self.patch],
+            "patch": patch,
         }
+        sanitized = replace_json_invalid_floats(document)
+        if not isinstance(sanitized, dict):
+            raise TypeError("sanitizing a JSON object returned a non-object")
+        return sanitized
 
 
 def _join(root: str, relative: str) -> str:
@@ -100,23 +124,21 @@ def _read_children(
     Directories without one are skipped.
     """
     entries = fs.ls(_join(root, group), detail=True)
-    names = [
+    names = sorted(
         str(entry["name"]).rstrip("/").rsplit("/", 1)[-1]
         for entry in entries
         if entry.get("type") == "directory"
-    ]
+    )
     relatives = [f"{group}/{name}" if group else name for name in names]
     if not relatives:
         return {}
-    wanted = {_join(root, f"{relative}/{ZARR_JSON}"): relative for relative in relatives}
-    results = fs.cat(list(wanted), on_error="return")
-    if not isinstance(results, dict):
-        raise TypeError(f"expected a mapping from the filesystem, got {type(results).__name__}")
+    paths = [_join(root, f"{relative}/{ZARR_JSON}") for relative in relatives]
+    # cat_ranges reads each path literally and returns results in input order.
+    # cat would expand names holding glob characters such as "[" or "*".
+    nones: list[int | None] = [None] * len(paths)
+    results = fs.cat_ranges(paths, nones, nones, on_error="return")
     children: dict[str, dict[str, JSON]] = {}
-    for key, raw in results.items():
-        relative = wanted.get(str(key).rstrip("/"))
-        if relative is None:
-            raise ValueError(f"unexpected key {key!r} returned by the filesystem")
+    for relative, raw in zip(relatives, results, strict=True):
         if isinstance(raw, FileNotFoundError):
             continue
         if isinstance(raw, BaseException):
@@ -137,6 +159,7 @@ def read_node_documents(
 
     The hierarchy is walked from the root group by listing each group's
     directory. Array directories are not listed, so chunk keys are never read.
+    HTTP URLs are rejected, because HTTP has no reliable directory listing.
 
     Parameters
     ----------
@@ -155,6 +178,9 @@ def read_node_documents(
         mapped to that node's document.
     """
     fs, root = fsspec.core.url_to_fs(url, **dict(storage_options or {}))
+    protocols = {fs.protocol} if isinstance(fs.protocol, str) else set(fs.protocol)
+    if protocols & _UNLISTABLE_PROTOCOLS:
+        raise ValueError(f"{url}: HTTP stores cannot be listed; use an s3:// or local path")
     try:
         raw = fs.cat_file(_join(root, ZARR_JSON))
     except FileNotFoundError:
@@ -199,15 +225,22 @@ def _equal(before: JSON, after: JSON) -> bool:
     return type(before) is type(after) and before == after
 
 
+def _renamed(before: dict[str, JSON], after: dict[str, JSON]) -> bool:
+    """Whether two named configurations (codecs, chunk grids, ...) differ in name."""
+    return "name" in before and "name" in after and not _equal(before["name"], after["name"])
+
+
 def diff_json(before: JSON, after: JSON, pointer: str = "") -> list[PatchOperation]:
     """Return an RFC 6902 patch that turns ``before`` into ``after``.
 
-    Objects are compared key by key. Arrays of the same length are compared
-    element by element. An array whose length changed is replaced whole.
+    Objects are compared key by key, except that an object whose ``name``
+    changed (a Zarr codec, chunk grid or other named configuration) is
+    replaced whole. Arrays of the same length are compared element by element.
+    An array whose length changed is replaced whole.
     """
-    if isinstance(before, dict) and isinstance(after, dict):
+    if isinstance(before, dict) and isinstance(after, dict) and not _renamed(before, after):
         removed = [
-            PatchOperation("remove", f"{pointer}/{_escape(key)}")
+            PatchOperation("remove", f"{pointer}/{_escape(key)}", old=before[key])
             for key in sorted(before.keys() - after.keys())
         ]
         added = [
@@ -228,7 +261,7 @@ def diff_json(before: JSON, after: JSON, pointer: str = "") -> list[PatchOperati
         ]
     if _equal(before, after):
         return []
-    return [PatchOperation("replace", pointer, after)]
+    return [PatchOperation("replace", pointer, after, old=before)]
 
 
 def _ignored(pointer: str, patterns: Sequence[str]) -> bool:
@@ -253,7 +286,9 @@ def diff_documents(
     ignore : Sequence[str]
         Shell-style patterns matched against the JSON Pointer of each patch
         operation, for example ``"/attributes/processing_history"``. A pattern
-        also matches every pointer below it. A node whose remaining patch is
+        also matches every pointer below it. It does not look inside the value
+        of an operation, so a matching key inside a value that is added or
+        replaced whole is still reported. A node whose remaining patch is
         empty is not reported.
 
     Returns
@@ -301,54 +336,130 @@ def diff_stores(
     return diff_documents(before, after, ignore=ignore)
 
 
-_INDEX = re.compile(r"(?<=/)\d+(?=/|$)")
+def _parent(path: str) -> str:
+    return path.rsplit("/", 1)[0] or ROOT
 
 
-def summarize(changes: Iterable[NodeChange]) -> list[tuple[str, str, int, str]]:
-    """Group changes that repeat across nodes.
+def _subtree_tops(changes: Sequence[NodeChange]) -> list[tuple[NodeChange, int]]:
+    """Fold added and removed nodes into the top node of each added or removed subtree.
 
-    Returns ``(change, pointer, node count, first node path)`` rows. For added
-    and removed nodes, ``pointer`` is the node type. For changed nodes, the
-    change is the patch operation and array indices in the pointer become
-    ``*``. Rows are sorted by node count, largest first.
+    Returns each change that is not inside a subtree added or removed whole,
+    with the number of nodes folded into it.
     """
-    counts: Counter[tuple[str, str]] = Counter()
-    first: dict[tuple[str, str], str] = {}
-    for change in changes:
-        if change.change == "changed":
-            keys = {(op.op, _INDEX.sub("*", op.path)) for op in change.patch}
+    kinds = {change.path: change.change for change in changes}
+    tops: dict[str, tuple[NodeChange, int]] = {}
+    # Sorted by path, every ancestor comes before its descendants.
+    for change in sorted(changes, key=lambda c: c.path):
+        top = change.path
+        if change.change != "changed":
+            while top != ROOT and kinds.get(_parent(top)) == change.change:
+                top = _parent(top)
+        if top == change.path:
+            tops[top] = (change, 0)
         else:
-            keys = {(change.change, change.node_type)}
-        for key in keys:
-            counts[key] += 1
-            first.setdefault(key, change.path)
-    return sorted(
-        (
-            (kind, pointer, count, first[(kind, pointer)])
-            for (kind, pointer), count in counts.items()
-        ),
-        key=lambda row: (-row[2], row[0], row[1]),
-    )
+            head, folded = tops[top]
+            tops[top] = (head, folded + 1)
+    return list(tops.values())
 
 
-def _short(value: JSON, limit: int = 120) -> str:
-    text = json.dumps(value, sort_keys=True)
+def _short(value: JSON, limit: int = 160) -> str:
+    text = json.dumps(replace_json_invalid_floats(value), sort_keys=True)
     return text if len(text) <= limit else text[: limit - 3] + "..."
 
 
-def format_changes(changes: Iterable[NodeChange]) -> str:
-    """Render changes as plain text, one block per node."""
+def _describe(op: PatchOperation) -> str:
+    if op.op == "add":
+        return _short(op.value)
+    if op.op == "remove":
+        return f"was {_short(op.old)}"
+    return f"{_short(op.old)} -> {_short(op.value)}"
+
+
+@dataclass(slots=True)
+class SummaryRow:
+    """Changes that repeat across nodes or keys.
+
+    For added and removed nodes, ``pointer`` is the node type and ``example``
+    counts the nodes folded into each subtree. For changed nodes, ``change``
+    is the patch operation and ``pointer`` is a pattern: array indices and
+    object keys that vary below a common leaf become ``*``.
+    """
+
+    change: str
+    pointer: str
+    nodes: list[str] = field(default_factory=list)
+    example: str = ""
+    pointers: set[str] = field(default_factory=set)
+
+
+_INDEX = re.compile(r"(?<=/)\d+(?=/|$)")
+
+
+def _merge_varying_keys(rows: dict[tuple[str, str], SummaryRow]) -> None:
+    """Merge rows whose pointers differ in exactly one segment that is not the last."""
+    depth = max((pointer.count("/") for _, pointer in rows), default=0)
+    for position in range(depth - 1, 0, -1):
+        groups: dict[tuple[str, str], list[tuple[str, str]]] = {}
+        for kind, pointer in rows:
+            segments = pointer.split("/")
+            if kind in ("added", "removed") or len(segments) <= position + 1:
+                continue
+            if segments[position] == "*":
+                continue
+            segments[position] = "*"
+            groups.setdefault((kind, "/".join(segments)), []).append((kind, pointer))
+        for key, members in groups.items():
+            if len(members) < 2:
+                continue
+            merged = rows.get(key) or SummaryRow(key[0], key[1])
+            for member in sorted(members, key=lambda m: m[1]):
+                row = rows.pop(member)
+                merged.example = merged.example or row.example
+                merged.nodes.extend(node for node in row.nodes if node not in merged.nodes)
+                merged.pointers |= row.pointers
+            rows[key] = merged
+
+
+def summarize(changes: Sequence[NodeChange]) -> list[SummaryRow]:
+    """Group changes that repeat across nodes or object keys.
+
+    Rows are sorted by node count, then by pointer count, largest first.
+    """
+    rows: dict[tuple[str, str], SummaryRow] = {}
+    for change, folded in _subtree_tops(changes):
+        if change.change == "changed":
+            entries = [(op.op, _INDEX.sub("*", op.path), op) for op in change.patch]
+        else:
+            entries = [(change.change, change.node_type, None)]
+        for kind, pointer, op in entries:
+            row = rows.setdefault((kind, pointer), SummaryRow(kind, pointer))
+            if change.path not in row.nodes:
+                row.nodes.append(change.path)
+            if op is None:
+                row.example = row.example or (f"{folded} nodes below" if folded else "")
+                row.pointers.add(change.path)
+            else:
+                row.example = row.example or _describe(op)
+                row.pointers.add(op.path)
+    _merge_varying_keys(rows)
+    return sorted(rows.values(), key=lambda r: (-len(r.nodes), -len(r.pointers), r.pointer))
+
+
+def format_changes(changes: Sequence[NodeChange]) -> str:
+    """Render changes as plain text, one block per node.
+
+    Nodes inside a subtree added or removed whole are counted, not listed.
+    """
     lines: list[str] = []
-    for change in changes:
+    for change, folded in _subtree_tops(changes):
+        below = f", {folded} nodes below" if folded else ""
         if change.change == "added":
-            lines.append(f"+ {change.path} ({change.node_type})")
+            lines.append(f"+ {change.path} ({change.node_type}{below})")
         elif change.change == "removed":
-            lines.append(f"- {change.path} ({change.node_type})")
+            lines.append(f"- {change.path} ({change.node_type}{below})")
         else:
             lines.append(f"~ {change.path} ({change.node_type})")
-            for op in change.patch:
-                suffix = "" if op.op == "remove" else " " + _short(op.value)
-                lines.append(f"    {op.op} {op.path}{suffix}")
+            lines.extend(f"    {op.op} {op.path} {_describe(op)}" for op in change.patch)
     return "\n".join(lines)
 
 
@@ -356,11 +467,26 @@ def _cell(text: str) -> str:
     return text.replace("|", "\\|")
 
 
-def format_summary(changes: Iterable[NodeChange]) -> str:
-    """Render :func:`summarize` as a Markdown table."""
-    lines = ["| change | pointer | nodes | example node |", "|---|---|---|---|"]
+def _nodes_cell(nodes: list[str], limit: int = 3) -> str:
+    shown = ", ".join(f"`{_cell(node)}`" for node in nodes[:limit])
+    return shown if len(nodes) <= limit else f"{shown} and {len(nodes) - limit} more"
+
+
+def format_summary(changes: Sequence[NodeChange]) -> str:
+    """Render :func:`summarize` as a Markdown table.
+
+    Returns an empty string when there are no changes.
+    """
+    rows = summarize(changes)
+    if not rows:
+        return ""
+    lines = [
+        "| change | pointer | keys | nodes | example |",
+        "|---|---|---|---|---|",
+    ]
     lines.extend(
-        f"| {kind} | `{_cell(pointer)}` | {count} | `{_cell(example)}` |"
-        for kind, pointer, count, example in summarize(changes)
+        f"| {row.change} | `{_cell(row.pointer)}` | {len(row.pointers)} "
+        f"| {_nodes_cell(row.nodes)} | {_cell(row.example)} |"
+        for row in rows
     )
     return "\n".join(lines)

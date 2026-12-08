@@ -1115,16 +1115,15 @@ def diff_command(args: argparse.Namespace) -> None:
             ignore=args.ignore,
             include_consolidated=args.include_consolidated,
         )
-    except (OSError, ValueError) as e:
-        print(f"error: {e}", file=sys.stderr)
+    except Exception as e:
+        # Exit 1 means "the stores differ", so any failure to read must exit 2.
+        print(f"error: {type(e).__name__}: {e}", file=sys.stderr)
         sys.exit(2)
 
     if args.format == "json":
-        print(json.dumps([change.to_json() for change in changes], indent=2))
-    elif args.summary:
-        print(format_summary(changes))
+        print(json.dumps([change.to_json() for change in changes], indent=2, allow_nan=False))
     elif changes:
-        print(format_changes(changes))
+        print(format_summary(changes) if args.format == "markdown" else format_changes(changes))
     sys.exit(1 if changes else 0)
 
 
@@ -1352,12 +1351,13 @@ def create_parser() -> argparse.ArgumentParser:
         ),
     )
     diff_parser.add_argument(
-        "--summary",
-        action="store_true",
-        help="Print a Markdown table of changes grouped across nodes",
-    )
-    diff_parser.add_argument(
-        "--format", choices=["text", "json"], default="text", help="Output format"
+        "--format",
+        choices=["text", "json", "markdown"],
+        default="text",
+        help=(
+            "text: every change, node by node; json: RFC 6902 patches; "
+            "markdown: a table of changes grouped across nodes and keys"
+        ),
     )
     diff_parser.add_argument(
         "--include-consolidated",

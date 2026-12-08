@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING
 import pytest
 import zarr
 
-from eopf_geozarr import cli
+from eopf_geozarr import cli, store_diff
 from eopf_geozarr.store_diff import (
     JSON,
     NodeChange,
@@ -33,22 +33,47 @@ if TYPE_CHECKING:
         ({"a": 1}, {"a": 1}, []),
         ({"a": 1}, {"a": 1.0}, []),
         ({"a": math.nan}, {"a": math.nan}, []),
-        ({"a": True}, {"a": 1}, [PatchOperation("replace", "/a", 1)]),
-        ({"a": 1}, {"a": "1"}, [PatchOperation("replace", "/a", "1")]),
+        ({"a": True}, {"a": 1}, [PatchOperation("replace", "/a", 1, old=True)]),
+        ({"a": 1}, {"a": "1"}, [PatchOperation("replace", "/a", "1", old=1)]),
         (
             {"a": 1, "b": 2},
             {"b": 3, "c": 4},
             [
-                PatchOperation("remove", "/a"),
+                PatchOperation("remove", "/a", old=1),
                 PatchOperation("add", "/c", 4),
-                PatchOperation("replace", "/b", 3),
+                PatchOperation("replace", "/b", 3, old=2),
             ],
         ),
-        ({"a/b": {"c~d": 1}}, {"a/b": {"c~d": 2}}, [PatchOperation("replace", "/a~1b/c~0d", 2)]),
-        ({"a": [1, 2]}, {"a": [1, 3]}, [PatchOperation("replace", "/a/1", 3)]),
-        ({"a": [1, 2]}, {"a": [1, 2, 3]}, [PatchOperation("replace", "/a", [1, 2, 3])]),
-        ({"a": {"b": 1}}, {"a": [1]}, [PatchOperation("replace", "/a", [1])]),
-        ({"a": None}, {"a": 0}, [PatchOperation("replace", "/a", 0)]),
+        (
+            {"a/b": {"c~d": 1}},
+            {"a/b": {"c~d": 2}},
+            [PatchOperation("replace", "/a~1b/c~0d", 2, old=1)],
+        ),
+        ({"a": [1, 2]}, {"a": [1, 3]}, [PatchOperation("replace", "/a/1", 3, old=2)]),
+        (
+            {"a": [1, 2]},
+            {"a": [1, 2, 3]},
+            [PatchOperation("replace", "/a", [1, 2, 3], old=[1, 2])],
+        ),
+        ({"a": {"b": 1}}, {"a": [1]}, [PatchOperation("replace", "/a", [1], old={"b": 1})]),
+        ({"a": None}, {"a": 0}, [PatchOperation("replace", "/a", 0, old=None)]),
+        (
+            {"c": {"name": "x", "configuration": {"k": 1}}},
+            {"c": {"name": "x", "configuration": {"k": 2}}},
+            [PatchOperation("replace", "/c/configuration/k", 2, old=1)],
+        ),
+        (
+            {"c": {"name": "x", "configuration": {"k": 1}}},
+            {"c": {"name": "y", "configuration": {"k": 1}}},
+            [
+                PatchOperation(
+                    "replace",
+                    "/c",
+                    {"name": "y", "configuration": {"k": 1}},
+                    old={"name": "x", "configuration": {"k": 1}},
+                )
+            ],
+        ),
     ],
 )
 def test_diff_json(before: JSON, after: JSON, expected: list[PatchOperation]) -> None:
@@ -70,34 +95,85 @@ def test_diff_documents() -> None:
     }
     assert diff_documents(before, after, ignore=["/attributes/hist*"]) == [
         NodeChange(
-            "/", "changed", "group", (PatchOperation("replace", "/attributes/version", "2"),)
+            "/",
+            "changed",
+            "group",
+            (PatchOperation("replace", "/attributes/version", "2", old="1"),),
         ),
         NodeChange("/gone", "removed", "array"),
         NodeChange("/new", "added", "group"),
     ]
 
 
+def test_node_change_to_json() -> None:
+    change = NodeChange(
+        "/a",
+        "changed",
+        "array",
+        (
+            PatchOperation("replace", "/fill_value", 0, old=math.nan),
+            PatchOperation("remove", "/attributes/x", old=1),
+            PatchOperation("add", "/attributes/y", math.inf),
+        ),
+    )
+    document = change.to_json()
+    assert document["patch"] == [
+        {"op": "test", "path": "/fill_value", "value": "NaN"},
+        {"op": "replace", "path": "/fill_value", "value": 0},
+        {"op": "test", "path": "/attributes/x", "value": 1},
+        {"op": "remove", "path": "/attributes/x"},
+        {"op": "add", "path": "/attributes/y", "value": "Infinity"},
+    ]
+    json.dumps(document, allow_nan=False)
+
+
 def test_summarize_and_format() -> None:
+    statistics = tuple(
+        PatchOperation("remove", f"/attributes/assets/{band}/statistics", old={"mean": 1})
+        for band in ("b01", "b02", "b03")
+    )
     changes = [
-        NodeChange("/a", "changed", "array", (PatchOperation("replace", "/shape/0", 3),)),
-        NodeChange("/b", "changed", "array", (PatchOperation("replace", "/shape/1", 3),)),
+        NodeChange(
+            "/",
+            "changed",
+            "group",
+            (*statistics, PatchOperation("remove", "/attributes/proj:code", old="EPSG:4326")),
+        ),
+        NodeChange("/a", "changed", "array", (PatchOperation("replace", "/shape/0", 3, old=2),)),
+        NodeChange("/b", "changed", "array", (PatchOperation("replace", "/shape/1", 3, old=4),)),
         NodeChange("/c", "added", "array"),
         NodeChange("/d", "removed", "group"),
+        NodeChange("/d/e", "removed", "group"),
+        NodeChange("/d/e/f", "removed", "array"),
+        NodeChange("/g", "removed", "array"),
     ]
-    assert summarize(changes) == [
-        ("replace", "/shape/*", 2, "/a"),
-        ("added", "array", 1, "/c"),
-        ("removed", "group", 1, "/d"),
+    rows = summarize(changes)
+    assert [(r.change, r.pointer, len(r.pointers), r.nodes, r.example) for r in rows] == [
+        ("replace", "/shape/*", 2, ["/a", "/b"], "2 -> 3"),
+        ("remove", "/attributes/assets/*/statistics", 3, ["/"], 'was {"mean": 1}'),
+        ("remove", "/attributes/proj:code", 1, ["/"], 'was "EPSG:4326"'),
+        ("added", "array", 1, ["/c"], ""),
+        ("removed", "array", 1, ["/g"], ""),
+        ("removed", "group", 1, ["/d"], "2 nodes below"),
     ]
     assert format_changes(changes).splitlines() == [
+        "~ / (group)",
+        '    remove /attributes/assets/b01/statistics was {"mean": 1}',
+        '    remove /attributes/assets/b02/statistics was {"mean": 1}',
+        '    remove /attributes/assets/b03/statistics was {"mean": 1}',
+        '    remove /attributes/proj:code was "EPSG:4326"',
         "~ /a (array)",
-        "    replace /shape/0 3",
+        "    replace /shape/0 2 -> 3",
         "~ /b (array)",
-        "    replace /shape/1 3",
+        "    replace /shape/1 4 -> 3",
         "+ /c (array)",
-        "- /d (group)",
+        "- /d (group, 2 nodes below)",
+        "- /g (array)",
     ]
-    assert format_summary(changes).splitlines()[2] == "| replace | `/shape/*` | 2 | `/a` |"
+    assert format_summary(changes).splitlines()[2] == (
+        "| replace | `/shape/*` | 2 | `/a`, `/b` | 2 -> 3 |"
+    )
+    assert format_summary([]) == ""
 
 
 def _write_store(path: Path, *, attrs: dict[str, JSON], shape: int) -> None:
@@ -118,6 +194,30 @@ def test_read_node_documents(tmp_path: Path) -> None:
     assert isinstance(with_consolidated["/"]["consolidated_metadata"], dict)
 
 
+@pytest.mark.parametrize("root", ["run[1]/s.zarr", "plain/s.zarr"])
+def test_read_node_documents_reads_names_with_glob_characters(tmp_path: Path, root: str) -> None:
+    group = zarr.create_group(str(tmp_path / root))
+    for name in ("a[1]", "a1", "b*", "c?"):
+        group.create_group(name)
+    assert sorted(read_node_documents(str(tmp_path / root))) == [
+        "/",
+        "/a1",
+        "/a[1]",
+        "/b*",
+        "/c?",
+    ]
+
+
+def test_read_node_documents_reads_fsspec_urls() -> None:
+    group = zarr.create_group("memory://store-diff-test/s.zarr")
+    group.create_group("child").create_array("values", shape=(2,), dtype="int8")
+    assert sorted(read_node_documents("memory://store-diff-test/s.zarr")) == [
+        "/",
+        "/child",
+        "/child/values",
+    ]
+
+
 def test_read_node_documents_skips_directories_without_metadata(tmp_path: Path) -> None:
     _write_store(tmp_path / "s.zarr", attrs={}, shape=4)
     (tmp_path / "s.zarr" / "child" / "stray").mkdir()
@@ -127,6 +227,11 @@ def test_read_node_documents_skips_directories_without_metadata(tmp_path: Path) 
 def test_read_node_documents_rejects_store_without_root_metadata(tmp_path: Path) -> None:
     with pytest.raises(ValueError, match=r"no zarr\.json at the root"):
         read_node_documents(str(tmp_path))
+
+
+def test_read_node_documents_rejects_http() -> None:
+    with pytest.raises(ValueError, match="HTTP stores cannot be listed"):
+        read_node_documents("https://example.com/s.zarr")
 
 
 def test_read_node_documents_rejects_non_v3_document(tmp_path: Path) -> None:
@@ -159,10 +264,11 @@ def _run_cli(monkeypatch: pytest.MonkeyPatch, *argv: str) -> int:
     ("after_attrs", "after_shape", "extra", "code", "output"),
     [
         ({"a": 1}, 4, [], 0, ""),
-        ({"a": 2}, 4, [], 1, "~ / (group)\n    replace /attributes/a 2\n"),
+        ({"a": 1}, 4, ["--format", "markdown"], 0, ""),
+        ({"a": 2}, 4, [], 1, "~ / (group)\n    replace /attributes/a 1 -> 2\n"),
         ({"a": 2}, 4, ["--ignore", "/attributes"], 0, ""),
-        ({"a": 1}, 5, ["--summary"], 1, "| replace | `/shape/*` | 1 | `/child/values` |"),
-        ({"a": 2}, 4, ["--format", "json"], 1, '"op": "replace"'),
+        ({"a": 1}, 5, ["--format", "markdown"], 1, "| replace | `/shape/*` | 1 |"),
+        ({"a": math.nan}, 4, ["--format", "json"], 1, '"value": "NaN"'),
     ],
 )
 def test_diff_command(
@@ -191,3 +297,14 @@ def test_diff_command_unreadable_store(
     _write_store(tmp_path / "a.zarr", attrs={}, shape=4)
     assert _run_cli(monkeypatch, str(tmp_path / "a.zarr"), str(tmp_path / "missing")) == 2
     assert "no zarr.json at the root" in capsys.readouterr().err
+
+
+def test_diff_command_unexpected_error(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    def fail(*args: object, **kwargs: object) -> list[NodeChange]:
+        raise RuntimeError("no credentials")
+
+    monkeypatch.setattr(store_diff, "diff_stores", fail)
+    assert _run_cli(monkeypatch, str(tmp_path / "a"), str(tmp_path / "b")) == 2
+    assert "RuntimeError: no credentials" in capsys.readouterr().err
