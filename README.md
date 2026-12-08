@@ -65,6 +65,7 @@ pip install eopf-geozarr
 eopf-geozarr convert S2B_MSIL2A_….zarr out.zarr          # auto-detects S2 and S3 OLCI
 eopf-geozarr convert S2B_MSIL2A_….zarr s3://bucket/out.zarr
 eopf-geozarr validate out.zarr                         # check GeoZarr compliance
+eopf-geozarr diff before.zarr after.zarr               # compare per-node metadata
 ```
 
 See the [standalone converter guide](https://eopf-explorer.github.io/data-model/converter/)

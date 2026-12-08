@@ -252,6 +252,33 @@ when the store is not compliant.
     root metadata with
     `eopf_geozarr.conversion.utils.write_store_geo_metadata`.
 
+## `diff`
+
+```bash
+eopf-geozarr diff before.zarr after.zarr
+eopf-geozarr diff --summary --ignore '/attributes/processing_history' before.zarr after.zarr
+AWS_ENDPOINT_URL=https://objects.eodc.eu eopf-geozarr diff --anon s3://bucket/a.zarr s3://bucket/b.zarr
+```
+
+`diff` compares the metadata of two Zarr V3 stores, node by node. It reads each
+node's own `zarr.json` and never reads chunk data. For each node it prints
+whether the node was added, removed or changed. For a changed node it prints an
+RFC 6902 JSON Patch that turns the first document into the second.
+
+Use it to compare the output of two converter versions on the same input.
+
+- `--summary` prints a Markdown table that groups the changes repeated across
+  nodes.
+- `--format json` prints the changes as JSON.
+- `--ignore POINTER` leaves out the patch operations whose JSON Pointer matches
+  a shell-style pattern, and everything below it. Repeat it for more patterns.
+- `--include-consolidated` also compares the `consolidated_metadata` field of
+  group documents. It is left out by default because it repeats the members'
+  own documents.
+
+The command exits with 0 when the metadata is the same, 1 when it differs and 2
+when a store cannot be read.
+
 ## `info`
 
 ```bash
