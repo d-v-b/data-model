@@ -25,18 +25,10 @@
               },
               "codecs": [
                 {
-                  "configuration": {
-                    "endian": "little"
-                  },
-                  "name": "bytes"
+                  "name": "vlen-utf8"
                 }
               ],
-              "data_type": {
-                "configuration": {
-                  "length_bytes": 28
-                },
-                "name": "fixed_length_utf32"
-              },
+              "data_type": "string",
               "dimension_names": [
                 "angle"
               ],
@@ -66,18 +58,10 @@
               },
               "codecs": [
                 {
-                  "configuration": {
-                    "endian": "little"
-                  },
-                  "name": "bytes"
+                  "name": "vlen-utf8"
                 }
               ],
-              "data_type": {
-                "configuration": {
-                  "length_bytes": 12
-                },
-                "name": "fixed_length_utf32"
-              },
+              "data_type": "string",
               "dimension_names": [
                 "band"
               ],
@@ -424,7 +408,6 @@
               "members": {
                 "r10m": {
                   "attributes": {
-                    "grid_mapping": "spatial_ref",
                     "proj:code": "EPSG:32629",
                     "spatial:bbox": [
                       600000.0,
@@ -469,8 +452,6 @@
                   "members": {
                     "b02": {
                       "attributes": {
-                        "dtype": "<u1",
-                        "grid_mapping": "spatial_ref",
                         "long_name": "detector footprint mask provided in the final reference frame (ground geometry). 0 = no detector, 1-12 = detector 1-12",
                         "proj:bbox": [
                           600000.0,
@@ -564,8 +545,6 @@
                     },
                     "b03": {
                       "attributes": {
-                        "dtype": "<u1",
-                        "grid_mapping": "spatial_ref",
                         "long_name": "detector footprint mask provided in the final reference frame (ground geometry). 0 = no detector, 1-12 = detector 1-12",
                         "proj:bbox": [
                           600000.0,
@@ -659,8 +638,6 @@
                     },
                     "b04": {
                       "attributes": {
-                        "dtype": "<u1",
-                        "grid_mapping": "spatial_ref",
                         "long_name": "detector footprint mask provided in the final reference frame (ground geometry). 0 = no detector, 1-12 = detector 1-12",
                         "proj:bbox": [
                           600000.0,
@@ -754,8 +731,6 @@
                     },
                     "b08": {
                       "attributes": {
-                        "dtype": "<u1",
-                        "grid_mapping": "spatial_ref",
                         "long_name": "detector footprint mask provided in the final reference frame (ground geometry). 0 = no detector, 1-12 = detector 1-12",
                         "proj:bbox": [
                           600000.0,
@@ -847,60 +822,6 @@
                       "storage_transformers": [],
                       "zarr_format": 3
                     },
-                    "spatial_ref": {
-                      "attributes": {
-                        "crs_wkt": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]",
-                        "false_easting": 500000.0,
-                        "false_northing": 0.0,
-                        "geographic_crs_name": "WGS 84",
-                        "grid_mapping_name": "transverse_mercator",
-                        "horizontal_datum_name": "World Geodetic System 1984",
-                        "inverse_flattening": 298.257223563,
-                        "latitude_of_projection_origin": 0.0,
-                        "longitude_of_central_meridian": -9.0,
-                        "longitude_of_prime_meridian": 0.0,
-                        "prime_meridian_name": "Greenwich",
-                        "projected_crs_name": "WGS 84 / UTM zone 29N",
-                        "reference_ellipsoid_name": "WGS 84",
-                        "scale_factor_at_central_meridian": 0.9996,
-                        "semi_major_axis": 6378137.0,
-                        "semi_minor_axis": 6356752.314245179,
-                        "spatial_ref": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]"
-                      },
-                      "chunk_grid": {
-                        "configuration": {
-                          "chunk_shape": []
-                        },
-                        "name": "regular"
-                      },
-                      "chunk_key_encoding": {
-                        "configuration": {
-                          "separator": "/"
-                        },
-                        "name": "default"
-                      },
-                      "codecs": [
-                        {
-                          "configuration": {
-                            "endian": "little"
-                          },
-                          "name": "bytes"
-                        },
-                        {
-                          "configuration": {
-                            "checksum": false,
-                            "level": 0
-                          },
-                          "name": "zstd"
-                        }
-                      ],
-                      "data_type": "int64",
-                      "fill_value": 0,
-                      "node_type": "array",
-                      "shape": [],
-                      "storage_transformers": [],
-                      "zarr_format": 3
-                    },
                     "x": {
                       "attributes": {},
                       "chunk_grid": {
@@ -979,7 +900,6 @@
                 },
                 "r20m": {
                   "attributes": {
-                    "grid_mapping": "spatial_ref",
                     "proj:code": "EPSG:32629",
                     "spatial:bbox": [
                       600000.0,
@@ -1024,8 +944,6 @@
                   "members": {
                     "b05": {
                       "attributes": {
-                        "dtype": "<u1",
-                        "grid_mapping": "spatial_ref",
                         "long_name": "detector footprint mask provided in the final reference frame (ground geometry). 0 = no detector, 1-12 = detector 1-12",
                         "proj:bbox": [
                           600000.0,
@@ -1119,8 +1037,6 @@
                     },
                     "b06": {
                       "attributes": {
-                        "dtype": "<u1",
-                        "grid_mapping": "spatial_ref",
                         "long_name": "detector footprint mask provided in the final reference frame (ground geometry). 0 = no detector, 1-12 = detector 1-12",
                         "proj:bbox": [
                           600000.0,
@@ -1214,8 +1130,6 @@
                     },
                     "b07": {
                       "attributes": {
-                        "dtype": "<u1",
-                        "grid_mapping": "spatial_ref",
                         "long_name": "detector footprint mask provided in the final reference frame (ground geometry). 0 = no detector, 1-12 = detector 1-12",
                         "proj:bbox": [
                           600000.0,
@@ -1309,8 +1223,6 @@
                     },
                     "b11": {
                       "attributes": {
-                        "dtype": "<u1",
-                        "grid_mapping": "spatial_ref",
                         "long_name": "detector footprint mask provided in the final reference frame (ground geometry). 0 = no detector, 1-12 = detector 1-12",
                         "proj:bbox": [
                           600000.0,
@@ -1404,8 +1316,6 @@
                     },
                     "b12": {
                       "attributes": {
-                        "dtype": "<u1",
-                        "grid_mapping": "spatial_ref",
                         "long_name": "detector footprint mask provided in the final reference frame (ground geometry). 0 = no detector, 1-12 = detector 1-12",
                         "proj:bbox": [
                           600000.0,
@@ -1499,8 +1409,6 @@
                     },
                     "b8a": {
                       "attributes": {
-                        "dtype": "<u1",
-                        "grid_mapping": "spatial_ref",
                         "long_name": "detector footprint mask provided in the final reference frame (ground geometry). 0 = no detector, 1-12 = detector 1-12",
                         "proj:bbox": [
                           600000.0,
@@ -1592,60 +1500,6 @@
                       "storage_transformers": [],
                       "zarr_format": 3
                     },
-                    "spatial_ref": {
-                      "attributes": {
-                        "crs_wkt": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]",
-                        "false_easting": 500000.0,
-                        "false_northing": 0.0,
-                        "geographic_crs_name": "WGS 84",
-                        "grid_mapping_name": "transverse_mercator",
-                        "horizontal_datum_name": "World Geodetic System 1984",
-                        "inverse_flattening": 298.257223563,
-                        "latitude_of_projection_origin": 0.0,
-                        "longitude_of_central_meridian": -9.0,
-                        "longitude_of_prime_meridian": 0.0,
-                        "prime_meridian_name": "Greenwich",
-                        "projected_crs_name": "WGS 84 / UTM zone 29N",
-                        "reference_ellipsoid_name": "WGS 84",
-                        "scale_factor_at_central_meridian": 0.9996,
-                        "semi_major_axis": 6378137.0,
-                        "semi_minor_axis": 6356752.314245179,
-                        "spatial_ref": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]"
-                      },
-                      "chunk_grid": {
-                        "configuration": {
-                          "chunk_shape": []
-                        },
-                        "name": "regular"
-                      },
-                      "chunk_key_encoding": {
-                        "configuration": {
-                          "separator": "/"
-                        },
-                        "name": "default"
-                      },
-                      "codecs": [
-                        {
-                          "configuration": {
-                            "endian": "little"
-                          },
-                          "name": "bytes"
-                        },
-                        {
-                          "configuration": {
-                            "checksum": false,
-                            "level": 0
-                          },
-                          "name": "zstd"
-                        }
-                      ],
-                      "data_type": "int64",
-                      "fill_value": 0,
-                      "node_type": "array",
-                      "shape": [],
-                      "storage_transformers": [],
-                      "zarr_format": 3
-                    },
                     "x": {
                       "attributes": {},
                       "chunk_grid": {
@@ -1724,7 +1578,6 @@
                 },
                 "r60m": {
                   "attributes": {
-                    "grid_mapping": "spatial_ref",
                     "proj:code": "EPSG:32629",
                     "spatial:bbox": [
                       600000.0,
@@ -1769,8 +1622,6 @@
                   "members": {
                     "b01": {
                       "attributes": {
-                        "dtype": "<u1",
-                        "grid_mapping": "spatial_ref",
                         "long_name": "detector footprint mask provided in the final reference frame (ground geometry). 0 = no detector, 1-12 = detector 1-12",
                         "proj:bbox": [
                           600000.0,
@@ -1864,8 +1715,6 @@
                     },
                     "b09": {
                       "attributes": {
-                        "dtype": "<u1",
-                        "grid_mapping": "spatial_ref",
                         "long_name": "detector footprint mask provided in the final reference frame (ground geometry). 0 = no detector, 1-12 = detector 1-12",
                         "proj:bbox": [
                           600000.0,
@@ -1959,8 +1808,6 @@
                     },
                     "b10": {
                       "attributes": {
-                        "dtype": "<u1",
-                        "grid_mapping": "spatial_ref",
                         "long_name": "detector footprint mask provided in the final reference frame (ground geometry). 0 = no detector, 1-12 = detector 1-12",
                         "proj:bbox": [
                           600000.0,
@@ -2049,60 +1896,6 @@
                         1830,
                         1830
                       ],
-                      "storage_transformers": [],
-                      "zarr_format": 3
-                    },
-                    "spatial_ref": {
-                      "attributes": {
-                        "crs_wkt": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]",
-                        "false_easting": 500000.0,
-                        "false_northing": 0.0,
-                        "geographic_crs_name": "WGS 84",
-                        "grid_mapping_name": "transverse_mercator",
-                        "horizontal_datum_name": "World Geodetic System 1984",
-                        "inverse_flattening": 298.257223563,
-                        "latitude_of_projection_origin": 0.0,
-                        "longitude_of_central_meridian": -9.0,
-                        "longitude_of_prime_meridian": 0.0,
-                        "prime_meridian_name": "Greenwich",
-                        "projected_crs_name": "WGS 84 / UTM zone 29N",
-                        "reference_ellipsoid_name": "WGS 84",
-                        "scale_factor_at_central_meridian": 0.9996,
-                        "semi_major_axis": 6378137.0,
-                        "semi_minor_axis": 6356752.314245179,
-                        "spatial_ref": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]"
-                      },
-                      "chunk_grid": {
-                        "configuration": {
-                          "chunk_shape": []
-                        },
-                        "name": "regular"
-                      },
-                      "chunk_key_encoding": {
-                        "configuration": {
-                          "separator": "/"
-                        },
-                        "name": "default"
-                      },
-                      "codecs": [
-                        {
-                          "configuration": {
-                            "endian": "little"
-                          },
-                          "name": "bytes"
-                        },
-                        {
-                          "configuration": {
-                            "checksum": false,
-                            "level": 0
-                          },
-                          "name": "zstd"
-                        }
-                      ],
-                      "data_type": "int64",
-                      "fill_value": 0,
-                      "node_type": "array",
-                      "shape": [],
                       "storage_transformers": [],
                       "zarr_format": 3
                     },
@@ -2298,6 +2091,10 @@
                   "x"
                 ],
                 "spatial:registration": "pixel",
+                "spatial:shape": [
+                  1830,
+                  1830
+                ],
                 "spatial:transform": [
                   60.0,
                   0.0,
@@ -2333,7 +2130,6 @@
               "members": {
                 "r120m": {
                   "attributes": {
-                    "grid_mapping": "spatial_ref",
                     "proj:code": "EPSG:32629",
                     "spatial:bbox": [
                       600000.0,
@@ -2378,18 +2174,12 @@
                   "members": {
                     "b00": {
                       "attributes": {
-                        "dtype": "<u1",
                         "flag_masks": [
                           1,
                           2,
                           4
                         ],
-                        "flag_meanings": [
-                          "OPAQUE",
-                          "CIRRUS",
-                          "SNOW_ICE"
-                        ],
-                        "grid_mapping": "spatial_ref",
+                        "flag_meanings": "OPAQUE CIRRUS SNOW_ICE",
                         "long_name": "cloud classification mask provided in the final reference frame (ground geometry)",
                         "proj:bbox": [
                           600000.0,
@@ -2455,53 +2245,6 @@
                         915,
                         915
                       ],
-                      "storage_transformers": [],
-                      "zarr_format": 3
-                    },
-                    "spatial_ref": {
-                      "attributes": {
-                        "crs_wkt": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]",
-                        "false_easting": 500000.0,
-                        "false_northing": 0.0,
-                        "geographic_crs_name": "WGS 84",
-                        "grid_mapping_name": "transverse_mercator",
-                        "horizontal_datum_name": "World Geodetic System 1984",
-                        "inverse_flattening": 298.257223563,
-                        "latitude_of_projection_origin": 0.0,
-                        "longitude_of_central_meridian": -9.0,
-                        "longitude_of_prime_meridian": 0.0,
-                        "prime_meridian_name": "Greenwich",
-                        "projected_crs_name": "WGS 84 / UTM zone 29N",
-                        "reference_ellipsoid_name": "WGS 84",
-                        "scale_factor_at_central_meridian": 0.9996,
-                        "semi_major_axis": 6378137.0,
-                        "semi_minor_axis": 6356752.314245179,
-                        "spatial_ref": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]"
-                      },
-                      "chunk_grid": {
-                        "configuration": {
-                          "chunk_shape": []
-                        },
-                        "name": "regular"
-                      },
-                      "chunk_key_encoding": {
-                        "configuration": {
-                          "separator": "/"
-                        },
-                        "name": "default"
-                      },
-                      "codecs": [
-                        {
-                          "configuration": {
-                            "endian": "little"
-                          },
-                          "name": "bytes"
-                        }
-                      ],
-                      "data_type": "int64",
-                      "fill_value": 0,
-                      "node_type": "array",
-                      "shape": [],
                       "storage_transformers": [],
                       "zarr_format": 3
                     },
@@ -2587,7 +2330,6 @@
                 },
                 "r360m": {
                   "attributes": {
-                    "grid_mapping": "spatial_ref",
                     "proj:code": "EPSG:32629",
                     "spatial:bbox": [
                       600000.0,
@@ -2632,18 +2374,12 @@
                   "members": {
                     "b00": {
                       "attributes": {
-                        "dtype": "<u1",
                         "flag_masks": [
                           1,
                           2,
                           4
                         ],
-                        "flag_meanings": [
-                          "OPAQUE",
-                          "CIRRUS",
-                          "SNOW_ICE"
-                        ],
-                        "grid_mapping": "spatial_ref",
+                        "flag_meanings": "OPAQUE CIRRUS SNOW_ICE",
                         "long_name": "cloud classification mask provided in the final reference frame (ground geometry)",
                         "proj:bbox": [
                           600000.0,
@@ -2709,53 +2445,6 @@
                         305,
                         305
                       ],
-                      "storage_transformers": [],
-                      "zarr_format": 3
-                    },
-                    "spatial_ref": {
-                      "attributes": {
-                        "crs_wkt": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]",
-                        "false_easting": 500000.0,
-                        "false_northing": 0.0,
-                        "geographic_crs_name": "WGS 84",
-                        "grid_mapping_name": "transverse_mercator",
-                        "horizontal_datum_name": "World Geodetic System 1984",
-                        "inverse_flattening": 298.257223563,
-                        "latitude_of_projection_origin": 0.0,
-                        "longitude_of_central_meridian": -9.0,
-                        "longitude_of_prime_meridian": 0.0,
-                        "prime_meridian_name": "Greenwich",
-                        "projected_crs_name": "WGS 84 / UTM zone 29N",
-                        "reference_ellipsoid_name": "WGS 84",
-                        "scale_factor_at_central_meridian": 0.9996,
-                        "semi_major_axis": 6378137.0,
-                        "semi_minor_axis": 6356752.314245179,
-                        "spatial_ref": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]"
-                      },
-                      "chunk_grid": {
-                        "configuration": {
-                          "chunk_shape": []
-                        },
-                        "name": "regular"
-                      },
-                      "chunk_key_encoding": {
-                        "configuration": {
-                          "separator": "/"
-                        },
-                        "name": "default"
-                      },
-                      "codecs": [
-                        {
-                          "configuration": {
-                            "endian": "little"
-                          },
-                          "name": "bytes"
-                        }
-                      ],
-                      "data_type": "int64",
-                      "fill_value": 0,
-                      "node_type": "array",
-                      "shape": [],
                       "storage_transformers": [],
                       "zarr_format": 3
                     },
@@ -2841,7 +2530,6 @@
                 },
                 "r60m": {
                   "attributes": {
-                    "grid_mapping": "spatial_ref",
                     "proj:code": "EPSG:32629",
                     "spatial:bbox": [
                       600000.0,
@@ -2886,18 +2574,12 @@
                   "members": {
                     "b00": {
                       "attributes": {
-                        "dtype": "<u1",
                         "flag_masks": [
                           1,
                           2,
                           4
                         ],
-                        "flag_meanings": [
-                          "OPAQUE",
-                          "CIRRUS",
-                          "SNOW_ICE"
-                        ],
-                        "grid_mapping": "spatial_ref",
+                        "flag_meanings": "OPAQUE CIRRUS SNOW_ICE",
                         "long_name": "cloud classification mask provided in the final reference frame (ground geometry)",
                         "proj:bbox": [
                           600000.0,
@@ -2989,60 +2671,6 @@
                       "storage_transformers": [],
                       "zarr_format": 3
                     },
-                    "spatial_ref": {
-                      "attributes": {
-                        "crs_wkt": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]",
-                        "false_easting": 500000.0,
-                        "false_northing": 0.0,
-                        "geographic_crs_name": "WGS 84",
-                        "grid_mapping_name": "transverse_mercator",
-                        "horizontal_datum_name": "World Geodetic System 1984",
-                        "inverse_flattening": 298.257223563,
-                        "latitude_of_projection_origin": 0.0,
-                        "longitude_of_central_meridian": -9.0,
-                        "longitude_of_prime_meridian": 0.0,
-                        "prime_meridian_name": "Greenwich",
-                        "projected_crs_name": "WGS 84 / UTM zone 29N",
-                        "reference_ellipsoid_name": "WGS 84",
-                        "scale_factor_at_central_meridian": 0.9996,
-                        "semi_major_axis": 6378137.0,
-                        "semi_minor_axis": 6356752.314245179,
-                        "spatial_ref": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]"
-                      },
-                      "chunk_grid": {
-                        "configuration": {
-                          "chunk_shape": []
-                        },
-                        "name": "regular"
-                      },
-                      "chunk_key_encoding": {
-                        "configuration": {
-                          "separator": "/"
-                        },
-                        "name": "default"
-                      },
-                      "codecs": [
-                        {
-                          "configuration": {
-                            "endian": "little"
-                          },
-                          "name": "bytes"
-                        },
-                        {
-                          "configuration": {
-                            "checksum": false,
-                            "level": 0
-                          },
-                          "name": "zstd"
-                        }
-                      ],
-                      "data_type": "int64",
-                      "fill_value": 0,
-                      "node_type": "array",
-                      "shape": [],
-                      "storage_transformers": [],
-                      "zarr_format": 3
-                    },
                     "x": {
                       "attributes": {},
                       "chunk_grid": {
@@ -3121,7 +2749,6 @@
                 },
                 "r720m": {
                   "attributes": {
-                    "grid_mapping": "spatial_ref",
                     "proj:code": "EPSG:32629",
                     "spatial:bbox": [
                       600000.0,
@@ -3166,18 +2793,12 @@
                   "members": {
                     "b00": {
                       "attributes": {
-                        "dtype": "<u1",
                         "flag_masks": [
                           1,
                           2,
                           4
                         ],
-                        "flag_meanings": [
-                          "OPAQUE",
-                          "CIRRUS",
-                          "SNOW_ICE"
-                        ],
-                        "grid_mapping": "spatial_ref",
+                        "flag_meanings": "OPAQUE CIRRUS SNOW_ICE",
                         "long_name": "cloud classification mask provided in the final reference frame (ground geometry)",
                         "proj:bbox": [
                           600000.0,
@@ -3243,53 +2864,6 @@
                         152,
                         152
                       ],
-                      "storage_transformers": [],
-                      "zarr_format": 3
-                    },
-                    "spatial_ref": {
-                      "attributes": {
-                        "crs_wkt": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]",
-                        "false_easting": 500000.0,
-                        "false_northing": 0.0,
-                        "geographic_crs_name": "WGS 84",
-                        "grid_mapping_name": "transverse_mercator",
-                        "horizontal_datum_name": "World Geodetic System 1984",
-                        "inverse_flattening": 298.257223563,
-                        "latitude_of_projection_origin": 0.0,
-                        "longitude_of_central_meridian": -9.0,
-                        "longitude_of_prime_meridian": 0.0,
-                        "prime_meridian_name": "Greenwich",
-                        "projected_crs_name": "WGS 84 / UTM zone 29N",
-                        "reference_ellipsoid_name": "WGS 84",
-                        "scale_factor_at_central_meridian": 0.9996,
-                        "semi_major_axis": 6378137.0,
-                        "semi_minor_axis": 6356752.314245179,
-                        "spatial_ref": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]"
-                      },
-                      "chunk_grid": {
-                        "configuration": {
-                          "chunk_shape": []
-                        },
-                        "name": "regular"
-                      },
-                      "chunk_key_encoding": {
-                        "configuration": {
-                          "separator": "/"
-                        },
-                        "name": "default"
-                      },
-                      "codecs": [
-                        {
-                          "configuration": {
-                            "endian": "little"
-                          },
-                          "name": "bytes"
-                        }
-                      ],
-                      "data_type": "int64",
-                      "fill_value": 0,
-                      "node_type": "array",
-                      "shape": [],
                       "storage_transformers": [],
                       "zarr_format": 3
                     },
@@ -3515,6 +3089,10 @@
                   "x"
                 ],
                 "spatial:registration": "pixel",
+                "spatial:shape": [
+                  5490,
+                  5490
+                ],
                 "spatial:transform": [
                   20.0,
                   0.0,
@@ -3550,7 +3128,6 @@
               "members": {
                 "r120m": {
                   "attributes": {
-                    "grid_mapping": "spatial_ref",
                     "proj:code": "EPSG:32629",
                     "spatial:bbox": [
                       600000.0,
@@ -3596,20 +3173,7 @@
                     "scl": {
                       "attributes": {
                         "_FillValue": 0,
-                        "flag_meanings": [
-                          "NO_DATA",
-                          "SATURATED_OR_DEFECTIVE",
-                          "CAST_SHADOWS",
-                          "CLOUD_SHADOWS",
-                          "VEGETATION",
-                          "NOT_VEGETATED",
-                          "WATER",
-                          "UNCLASSIFIED",
-                          "CLOUD_MEDIUM_PROBABILITY",
-                          "CLOUD_HIGH_PROBABILITY",
-                          "THIN_CIRRUS",
-                          "SNOW_ICE"
-                        ],
+                        "flag_meanings": "NO_DATA SATURATED_OR_DEFECTIVE CAST_SHADOWS CLOUD_SHADOWS VEGETATION NOT_VEGETATED WATER UNCLASSIFIED CLOUD_MEDIUM_PROBABILITY CLOUD_HIGH_PROBABILITY THIN_CIRRUS SNOW_ICE",
                         "flag_values": [
                           0,
                           1,
@@ -3624,7 +3188,6 @@
                           10,
                           11
                         ],
-                        "grid_mapping": "spatial_ref",
                         "proj:bbox": [
                           600000.0,
                           4490220.0,
@@ -3689,53 +3252,6 @@
                         915,
                         915
                       ],
-                      "storage_transformers": [],
-                      "zarr_format": 3
-                    },
-                    "spatial_ref": {
-                      "attributes": {
-                        "crs_wkt": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]",
-                        "false_easting": 500000.0,
-                        "false_northing": 0.0,
-                        "geographic_crs_name": "WGS 84",
-                        "grid_mapping_name": "transverse_mercator",
-                        "horizontal_datum_name": "World Geodetic System 1984",
-                        "inverse_flattening": 298.257223563,
-                        "latitude_of_projection_origin": 0.0,
-                        "longitude_of_central_meridian": -9.0,
-                        "longitude_of_prime_meridian": 0.0,
-                        "prime_meridian_name": "Greenwich",
-                        "projected_crs_name": "WGS 84 / UTM zone 29N",
-                        "reference_ellipsoid_name": "WGS 84",
-                        "scale_factor_at_central_meridian": 0.9996,
-                        "semi_major_axis": 6378137.0,
-                        "semi_minor_axis": 6356752.314245179,
-                        "spatial_ref": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]"
-                      },
-                      "chunk_grid": {
-                        "configuration": {
-                          "chunk_shape": []
-                        },
-                        "name": "regular"
-                      },
-                      "chunk_key_encoding": {
-                        "configuration": {
-                          "separator": "/"
-                        },
-                        "name": "default"
-                      },
-                      "codecs": [
-                        {
-                          "configuration": {
-                            "endian": "little"
-                          },
-                          "name": "bytes"
-                        }
-                      ],
-                      "data_type": "int64",
-                      "fill_value": 0,
-                      "node_type": "array",
-                      "shape": [],
                       "storage_transformers": [],
                       "zarr_format": 3
                     },
@@ -3821,7 +3337,6 @@
                 },
                 "r20m": {
                   "attributes": {
-                    "grid_mapping": "spatial_ref",
                     "proj:code": "EPSG:32629",
                     "spatial:bbox": [
                       600000.0,
@@ -3867,20 +3382,7 @@
                     "scl": {
                       "attributes": {
                         "_FillValue": 0,
-                        "flag_meanings": [
-                          "NO_DATA",
-                          "SATURATED_OR_DEFECTIVE",
-                          "CAST_SHADOWS",
-                          "CLOUD_SHADOWS",
-                          "VEGETATION",
-                          "NOT_VEGETATED",
-                          "WATER",
-                          "UNCLASSIFIED",
-                          "CLOUD_MEDIUM_PROBABILITY",
-                          "CLOUD_HIGH_PROBABILITY",
-                          "THIN_CIRRUS",
-                          "SNOW_ICE"
-                        ],
+                        "flag_meanings": "NO_DATA SATURATED_OR_DEFECTIVE CAST_SHADOWS CLOUD_SHADOWS VEGETATION NOT_VEGETATED WATER UNCLASSIFIED CLOUD_MEDIUM_PROBABILITY CLOUD_HIGH_PROBABILITY THIN_CIRRUS SNOW_ICE",
                         "flag_values": [
                           0,
                           1,
@@ -3895,7 +3397,6 @@
                           10,
                           11
                         ],
-                        "grid_mapping": "spatial_ref",
                         "proj:bbox": [
                           600000.0,
                           4490220.0,
@@ -3986,60 +3487,6 @@
                       "storage_transformers": [],
                       "zarr_format": 3
                     },
-                    "spatial_ref": {
-                      "attributes": {
-                        "crs_wkt": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]",
-                        "false_easting": 500000.0,
-                        "false_northing": 0.0,
-                        "geographic_crs_name": "WGS 84",
-                        "grid_mapping_name": "transverse_mercator",
-                        "horizontal_datum_name": "World Geodetic System 1984",
-                        "inverse_flattening": 298.257223563,
-                        "latitude_of_projection_origin": 0.0,
-                        "longitude_of_central_meridian": -9.0,
-                        "longitude_of_prime_meridian": 0.0,
-                        "prime_meridian_name": "Greenwich",
-                        "projected_crs_name": "WGS 84 / UTM zone 29N",
-                        "reference_ellipsoid_name": "WGS 84",
-                        "scale_factor_at_central_meridian": 0.9996,
-                        "semi_major_axis": 6378137.0,
-                        "semi_minor_axis": 6356752.314245179,
-                        "spatial_ref": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]"
-                      },
-                      "chunk_grid": {
-                        "configuration": {
-                          "chunk_shape": []
-                        },
-                        "name": "regular"
-                      },
-                      "chunk_key_encoding": {
-                        "configuration": {
-                          "separator": "/"
-                        },
-                        "name": "default"
-                      },
-                      "codecs": [
-                        {
-                          "configuration": {
-                            "endian": "little"
-                          },
-                          "name": "bytes"
-                        },
-                        {
-                          "configuration": {
-                            "checksum": false,
-                            "level": 0
-                          },
-                          "name": "zstd"
-                        }
-                      ],
-                      "data_type": "int64",
-                      "fill_value": 0,
-                      "node_type": "array",
-                      "shape": [],
-                      "storage_transformers": [],
-                      "zarr_format": 3
-                    },
                     "x": {
                       "attributes": {},
                       "chunk_grid": {
@@ -4118,7 +3565,6 @@
                 },
                 "r360m": {
                   "attributes": {
-                    "grid_mapping": "spatial_ref",
                     "proj:code": "EPSG:32629",
                     "spatial:bbox": [
                       600000.0,
@@ -4164,20 +3610,7 @@
                     "scl": {
                       "attributes": {
                         "_FillValue": 0,
-                        "flag_meanings": [
-                          "NO_DATA",
-                          "SATURATED_OR_DEFECTIVE",
-                          "CAST_SHADOWS",
-                          "CLOUD_SHADOWS",
-                          "VEGETATION",
-                          "NOT_VEGETATED",
-                          "WATER",
-                          "UNCLASSIFIED",
-                          "CLOUD_MEDIUM_PROBABILITY",
-                          "CLOUD_HIGH_PROBABILITY",
-                          "THIN_CIRRUS",
-                          "SNOW_ICE"
-                        ],
+                        "flag_meanings": "NO_DATA SATURATED_OR_DEFECTIVE CAST_SHADOWS CLOUD_SHADOWS VEGETATION NOT_VEGETATED WATER UNCLASSIFIED CLOUD_MEDIUM_PROBABILITY CLOUD_HIGH_PROBABILITY THIN_CIRRUS SNOW_ICE",
                         "flag_values": [
                           0,
                           1,
@@ -4192,7 +3625,6 @@
                           10,
                           11
                         ],
-                        "grid_mapping": "spatial_ref",
                         "proj:bbox": [
                           600000.0,
                           4490220.0,
@@ -4257,53 +3689,6 @@
                         305,
                         305
                       ],
-                      "storage_transformers": [],
-                      "zarr_format": 3
-                    },
-                    "spatial_ref": {
-                      "attributes": {
-                        "crs_wkt": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]",
-                        "false_easting": 500000.0,
-                        "false_northing": 0.0,
-                        "geographic_crs_name": "WGS 84",
-                        "grid_mapping_name": "transverse_mercator",
-                        "horizontal_datum_name": "World Geodetic System 1984",
-                        "inverse_flattening": 298.257223563,
-                        "latitude_of_projection_origin": 0.0,
-                        "longitude_of_central_meridian": -9.0,
-                        "longitude_of_prime_meridian": 0.0,
-                        "prime_meridian_name": "Greenwich",
-                        "projected_crs_name": "WGS 84 / UTM zone 29N",
-                        "reference_ellipsoid_name": "WGS 84",
-                        "scale_factor_at_central_meridian": 0.9996,
-                        "semi_major_axis": 6378137.0,
-                        "semi_minor_axis": 6356752.314245179,
-                        "spatial_ref": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]"
-                      },
-                      "chunk_grid": {
-                        "configuration": {
-                          "chunk_shape": []
-                        },
-                        "name": "regular"
-                      },
-                      "chunk_key_encoding": {
-                        "configuration": {
-                          "separator": "/"
-                        },
-                        "name": "default"
-                      },
-                      "codecs": [
-                        {
-                          "configuration": {
-                            "endian": "little"
-                          },
-                          "name": "bytes"
-                        }
-                      ],
-                      "data_type": "int64",
-                      "fill_value": 0,
-                      "node_type": "array",
-                      "shape": [],
                       "storage_transformers": [],
                       "zarr_format": 3
                     },
@@ -4389,7 +3774,6 @@
                 },
                 "r60m": {
                   "attributes": {
-                    "grid_mapping": "spatial_ref",
                     "proj:code": "EPSG:32629",
                     "spatial:bbox": [
                       600000.0,
@@ -4435,20 +3819,7 @@
                     "scl": {
                       "attributes": {
                         "_FillValue": 0,
-                        "flag_meanings": [
-                          "NO_DATA",
-                          "SATURATED_OR_DEFECTIVE",
-                          "CAST_SHADOWS",
-                          "CLOUD_SHADOWS",
-                          "VEGETATION",
-                          "NOT_VEGETATED",
-                          "WATER",
-                          "UNCLASSIFIED",
-                          "CLOUD_MEDIUM_PROBABILITY",
-                          "CLOUD_HIGH_PROBABILITY",
-                          "THIN_CIRRUS",
-                          "SNOW_ICE"
-                        ],
+                        "flag_meanings": "NO_DATA SATURATED_OR_DEFECTIVE CAST_SHADOWS CLOUD_SHADOWS VEGETATION NOT_VEGETATED WATER UNCLASSIFIED CLOUD_MEDIUM_PROBABILITY CLOUD_HIGH_PROBABILITY THIN_CIRRUS SNOW_ICE",
                         "flag_values": [
                           0,
                           1,
@@ -4463,7 +3834,6 @@
                           10,
                           11
                         ],
-                        "grid_mapping": "spatial_ref",
                         "proj:bbox": [
                           600000.0,
                           4490220.0,
@@ -4554,60 +3924,6 @@
                       "storage_transformers": [],
                       "zarr_format": 3
                     },
-                    "spatial_ref": {
-                      "attributes": {
-                        "crs_wkt": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]",
-                        "false_easting": 500000.0,
-                        "false_northing": 0.0,
-                        "geographic_crs_name": "WGS 84",
-                        "grid_mapping_name": "transverse_mercator",
-                        "horizontal_datum_name": "World Geodetic System 1984",
-                        "inverse_flattening": 298.257223563,
-                        "latitude_of_projection_origin": 0.0,
-                        "longitude_of_central_meridian": -9.0,
-                        "longitude_of_prime_meridian": 0.0,
-                        "prime_meridian_name": "Greenwich",
-                        "projected_crs_name": "WGS 84 / UTM zone 29N",
-                        "reference_ellipsoid_name": "WGS 84",
-                        "scale_factor_at_central_meridian": 0.9996,
-                        "semi_major_axis": 6378137.0,
-                        "semi_minor_axis": 6356752.314245179,
-                        "spatial_ref": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]"
-                      },
-                      "chunk_grid": {
-                        "configuration": {
-                          "chunk_shape": []
-                        },
-                        "name": "regular"
-                      },
-                      "chunk_key_encoding": {
-                        "configuration": {
-                          "separator": "/"
-                        },
-                        "name": "default"
-                      },
-                      "codecs": [
-                        {
-                          "configuration": {
-                            "endian": "little"
-                          },
-                          "name": "bytes"
-                        },
-                        {
-                          "configuration": {
-                            "checksum": false,
-                            "level": 0
-                          },
-                          "name": "zstd"
-                        }
-                      ],
-                      "data_type": "int64",
-                      "fill_value": 0,
-                      "node_type": "array",
-                      "shape": [],
-                      "storage_transformers": [],
-                      "zarr_format": 3
-                    },
                     "x": {
                       "attributes": {},
                       "chunk_grid": {
@@ -4686,7 +4002,6 @@
                 },
                 "r720m": {
                   "attributes": {
-                    "grid_mapping": "spatial_ref",
                     "proj:code": "EPSG:32629",
                     "spatial:bbox": [
                       600000.0,
@@ -4732,20 +4047,7 @@
                     "scl": {
                       "attributes": {
                         "_FillValue": 0,
-                        "flag_meanings": [
-                          "NO_DATA",
-                          "SATURATED_OR_DEFECTIVE",
-                          "CAST_SHADOWS",
-                          "CLOUD_SHADOWS",
-                          "VEGETATION",
-                          "NOT_VEGETATED",
-                          "WATER",
-                          "UNCLASSIFIED",
-                          "CLOUD_MEDIUM_PROBABILITY",
-                          "CLOUD_HIGH_PROBABILITY",
-                          "THIN_CIRRUS",
-                          "SNOW_ICE"
-                        ],
+                        "flag_meanings": "NO_DATA SATURATED_OR_DEFECTIVE CAST_SHADOWS CLOUD_SHADOWS VEGETATION NOT_VEGETATED WATER UNCLASSIFIED CLOUD_MEDIUM_PROBABILITY CLOUD_HIGH_PROBABILITY THIN_CIRRUS SNOW_ICE",
                         "flag_values": [
                           0,
                           1,
@@ -4760,7 +4062,6 @@
                           10,
                           11
                         ],
-                        "grid_mapping": "spatial_ref",
                         "proj:bbox": [
                           600000.0,
                           4490220.0,
@@ -4825,53 +4126,6 @@
                         152,
                         152
                       ],
-                      "storage_transformers": [],
-                      "zarr_format": 3
-                    },
-                    "spatial_ref": {
-                      "attributes": {
-                        "crs_wkt": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]",
-                        "false_easting": 500000.0,
-                        "false_northing": 0.0,
-                        "geographic_crs_name": "WGS 84",
-                        "grid_mapping_name": "transverse_mercator",
-                        "horizontal_datum_name": "World Geodetic System 1984",
-                        "inverse_flattening": 298.257223563,
-                        "latitude_of_projection_origin": 0.0,
-                        "longitude_of_central_meridian": -9.0,
-                        "longitude_of_prime_meridian": 0.0,
-                        "prime_meridian_name": "Greenwich",
-                        "projected_crs_name": "WGS 84 / UTM zone 29N",
-                        "reference_ellipsoid_name": "WGS 84",
-                        "scale_factor_at_central_meridian": 0.9996,
-                        "semi_major_axis": 6378137.0,
-                        "semi_minor_axis": 6356752.314245179,
-                        "spatial_ref": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]"
-                      },
-                      "chunk_grid": {
-                        "configuration": {
-                          "chunk_shape": []
-                        },
-                        "name": "regular"
-                      },
-                      "chunk_key_encoding": {
-                        "configuration": {
-                          "separator": "/"
-                        },
-                        "name": "default"
-                      },
-                      "codecs": [
-                        {
-                          "configuration": {
-                            "endian": "little"
-                          },
-                          "name": "bytes"
-                        }
-                      ],
-                      "data_type": "int64",
-                      "fill_value": 0,
-                      "node_type": "array",
-                      "shape": [],
                       "storage_transformers": [],
                       "zarr_format": 3
                     },
@@ -4968,7 +4222,6 @@
           "members": {
             "cams": {
               "attributes": {
-                "Conventions": "CF-1.7",
                 "GRIB_centre": "ecmf",
                 "GRIB_centreDescription": "European Centre for Medium-Range Weather Forecasts",
                 "GRIB_edition": 1,
@@ -5968,7 +5221,6 @@
             },
             "ecmwf": {
               "attributes": {
-                "Conventions": "CF-1.7",
                 "GRIB_centre": "ecmf",
                 "GRIB_centreDescription": "European Centre for Medium-Range Weather Forecasts",
                 "GRIB_edition": 1,
@@ -6731,6 +5983,10 @@
               "x"
             ],
             "spatial:registration": "pixel",
+            "spatial:shape": [
+              10980,
+              10980
+            ],
             "spatial:transform": [
               10.0,
               0.0,
@@ -6766,7 +6022,6 @@
           "members": {
             "r10m": {
               "attributes": {
-                "grid_mapping": "spatial_ref",
                 "proj:code": "EPSG:32629",
                 "spatial:bbox": [
                   600000.0,
@@ -6813,7 +6068,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b02 489.0 nm",
                     "proj:bbox": [
                       600000.0,
@@ -6916,7 +6170,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b03 560.6 nm",
                     "proj:bbox": [
                       600000.0,
@@ -7019,7 +6272,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b04 666.5 nm",
                     "proj:bbox": [
                       600000.0,
@@ -7122,7 +6374,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b08 834.6 nm",
                     "proj:bbox": [
                       600000.0,
@@ -7218,60 +6469,6 @@
                     10980,
                     10980
                   ],
-                  "storage_transformers": [],
-                  "zarr_format": 3
-                },
-                "spatial_ref": {
-                  "attributes": {
-                    "crs_wkt": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]",
-                    "false_easting": 500000.0,
-                    "false_northing": 0.0,
-                    "geographic_crs_name": "WGS 84",
-                    "grid_mapping_name": "transverse_mercator",
-                    "horizontal_datum_name": "World Geodetic System 1984",
-                    "inverse_flattening": 298.257223563,
-                    "latitude_of_projection_origin": 0.0,
-                    "longitude_of_central_meridian": -9.0,
-                    "longitude_of_prime_meridian": 0.0,
-                    "prime_meridian_name": "Greenwich",
-                    "projected_crs_name": "WGS 84 / UTM zone 29N",
-                    "reference_ellipsoid_name": "WGS 84",
-                    "scale_factor_at_central_meridian": 0.9996,
-                    "semi_major_axis": 6378137.0,
-                    "semi_minor_axis": 6356752.314245179,
-                    "spatial_ref": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]"
-                  },
-                  "chunk_grid": {
-                    "configuration": {
-                      "chunk_shape": []
-                    },
-                    "name": "regular"
-                  },
-                  "chunk_key_encoding": {
-                    "configuration": {
-                      "separator": "/"
-                    },
-                    "name": "default"
-                  },
-                  "codecs": [
-                    {
-                      "configuration": {
-                        "endian": "little"
-                      },
-                      "name": "bytes"
-                    },
-                    {
-                      "configuration": {
-                        "checksum": false,
-                        "level": 0
-                      },
-                      "name": "zstd"
-                    }
-                  ],
-                  "data_type": "int64",
-                  "fill_value": 0,
-                  "node_type": "array",
-                  "shape": [],
                   "storage_transformers": [],
                   "zarr_format": 3
                 },
@@ -7353,7 +6550,6 @@
             },
             "r120m": {
               "attributes": {
-                "grid_mapping": "spatial_ref",
                 "proj:code": "EPSG:32629",
                 "spatial:bbox": [
                   600000.0,
@@ -7400,7 +6596,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b01 444.2 nm",
                     "proj:bbox": [
                       600000.0,
@@ -7480,7 +6675,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b02 489.0 nm",
                     "proj:bbox": [
                       600000.0,
@@ -7560,7 +6754,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b03 560.6 nm",
                     "proj:bbox": [
                       600000.0,
@@ -7640,7 +6833,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b04 666.5 nm",
                     "proj:bbox": [
                       600000.0,
@@ -7720,7 +6912,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b05 707.1 nm",
                     "proj:bbox": [
                       600000.0,
@@ -7800,7 +6991,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b06 741.1 nm",
                     "proj:bbox": [
                       600000.0,
@@ -7880,7 +7070,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b07 784.7 nm",
                     "proj:bbox": [
                       600000.0,
@@ -7960,7 +7149,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b08 834.6 nm",
                     "proj:bbox": [
                       600000.0,
@@ -8040,7 +7228,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b09 947.2 nm",
                     "proj:bbox": [
                       600000.0,
@@ -8120,7 +7307,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b11 1612.0 nm",
                     "proj:bbox": [
                       600000.0,
@@ -8200,7 +7386,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b12 2191.3 nm",
                     "proj:bbox": [
                       600000.0,
@@ -8280,7 +7465,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b8a 865.6 nm",
                     "proj:bbox": [
                       600000.0,
@@ -8353,53 +7537,6 @@
                     915,
                     915
                   ],
-                  "storage_transformers": [],
-                  "zarr_format": 3
-                },
-                "spatial_ref": {
-                  "attributes": {
-                    "crs_wkt": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]",
-                    "false_easting": 500000.0,
-                    "false_northing": 0.0,
-                    "geographic_crs_name": "WGS 84",
-                    "grid_mapping_name": "transverse_mercator",
-                    "horizontal_datum_name": "World Geodetic System 1984",
-                    "inverse_flattening": 298.257223563,
-                    "latitude_of_projection_origin": 0.0,
-                    "longitude_of_central_meridian": -9.0,
-                    "longitude_of_prime_meridian": 0.0,
-                    "prime_meridian_name": "Greenwich",
-                    "projected_crs_name": "WGS 84 / UTM zone 29N",
-                    "reference_ellipsoid_name": "WGS 84",
-                    "scale_factor_at_central_meridian": 0.9996,
-                    "semi_major_axis": 6378137.0,
-                    "semi_minor_axis": 6356752.314245179,
-                    "spatial_ref": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]"
-                  },
-                  "chunk_grid": {
-                    "configuration": {
-                      "chunk_shape": []
-                    },
-                    "name": "regular"
-                  },
-                  "chunk_key_encoding": {
-                    "configuration": {
-                      "separator": "/"
-                    },
-                    "name": "default"
-                  },
-                  "codecs": [
-                    {
-                      "configuration": {
-                        "endian": "little"
-                      },
-                      "name": "bytes"
-                    }
-                  ],
-                  "data_type": "int64",
-                  "fill_value": 0,
-                  "node_type": "array",
-                  "shape": [],
                   "storage_transformers": [],
                   "zarr_format": 3
                 },
@@ -8485,7 +7622,6 @@
             },
             "r20m": {
               "attributes": {
-                "grid_mapping": "spatial_ref",
                 "proj:code": "EPSG:32629",
                 "spatial:bbox": [
                   600000.0,
@@ -8532,7 +7668,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b01 444.2 nm",
                     "proj:bbox": [
                       600000.0,
@@ -8635,7 +7770,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b02 489.0 nm",
                     "proj:bbox": [
                       600000.0,
@@ -8738,7 +7872,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b03 560.6 nm",
                     "proj:bbox": [
                       600000.0,
@@ -8841,7 +7974,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b04 666.5 nm",
                     "proj:bbox": [
                       600000.0,
@@ -8944,7 +8076,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b05 707.1 nm",
                     "proj:bbox": [
                       600000.0,
@@ -9047,7 +8178,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b06 741.1 nm",
                     "proj:bbox": [
                       600000.0,
@@ -9150,7 +8280,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b07 784.7 nm",
                     "proj:bbox": [
                       600000.0,
@@ -9253,7 +8382,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b08 834.6 nm",
                     "proj:bbox": [
                       600000.0,
@@ -9356,7 +8484,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b11 1612.0 nm",
                     "proj:bbox": [
                       600000.0,
@@ -9459,7 +8586,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b12 2191.3 nm",
                     "proj:bbox": [
                       600000.0,
@@ -9562,7 +8688,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b8a 865.6 nm",
                     "proj:bbox": [
                       600000.0,
@@ -9658,60 +8783,6 @@
                     5490,
                     5490
                   ],
-                  "storage_transformers": [],
-                  "zarr_format": 3
-                },
-                "spatial_ref": {
-                  "attributes": {
-                    "crs_wkt": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]",
-                    "false_easting": 500000.0,
-                    "false_northing": 0.0,
-                    "geographic_crs_name": "WGS 84",
-                    "grid_mapping_name": "transverse_mercator",
-                    "horizontal_datum_name": "World Geodetic System 1984",
-                    "inverse_flattening": 298.257223563,
-                    "latitude_of_projection_origin": 0.0,
-                    "longitude_of_central_meridian": -9.0,
-                    "longitude_of_prime_meridian": 0.0,
-                    "prime_meridian_name": "Greenwich",
-                    "projected_crs_name": "WGS 84 / UTM zone 29N",
-                    "reference_ellipsoid_name": "WGS 84",
-                    "scale_factor_at_central_meridian": 0.9996,
-                    "semi_major_axis": 6378137.0,
-                    "semi_minor_axis": 6356752.314245179,
-                    "spatial_ref": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]"
-                  },
-                  "chunk_grid": {
-                    "configuration": {
-                      "chunk_shape": []
-                    },
-                    "name": "regular"
-                  },
-                  "chunk_key_encoding": {
-                    "configuration": {
-                      "separator": "/"
-                    },
-                    "name": "default"
-                  },
-                  "codecs": [
-                    {
-                      "configuration": {
-                        "endian": "little"
-                      },
-                      "name": "bytes"
-                    },
-                    {
-                      "configuration": {
-                        "checksum": false,
-                        "level": 0
-                      },
-                      "name": "zstd"
-                    }
-                  ],
-                  "data_type": "int64",
-                  "fill_value": 0,
-                  "node_type": "array",
-                  "shape": [],
                   "storage_transformers": [],
                   "zarr_format": 3
                 },
@@ -9793,7 +8864,6 @@
             },
             "r360m": {
               "attributes": {
-                "grid_mapping": "spatial_ref",
                 "proj:code": "EPSG:32629",
                 "spatial:bbox": [
                   600000.0,
@@ -9840,7 +8910,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b01 444.2 nm",
                     "proj:bbox": [
                       600000.0,
@@ -9920,7 +8989,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b02 489.0 nm",
                     "proj:bbox": [
                       600000.0,
@@ -10000,7 +9068,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b03 560.6 nm",
                     "proj:bbox": [
                       600000.0,
@@ -10080,7 +9147,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b04 666.5 nm",
                     "proj:bbox": [
                       600000.0,
@@ -10160,7 +9226,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b05 707.1 nm",
                     "proj:bbox": [
                       600000.0,
@@ -10240,7 +9305,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b06 741.1 nm",
                     "proj:bbox": [
                       600000.0,
@@ -10320,7 +9384,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b07 784.7 nm",
                     "proj:bbox": [
                       600000.0,
@@ -10400,7 +9463,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b08 834.6 nm",
                     "proj:bbox": [
                       600000.0,
@@ -10480,7 +9542,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b09 947.2 nm",
                     "proj:bbox": [
                       600000.0,
@@ -10560,7 +9621,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b11 1612.0 nm",
                     "proj:bbox": [
                       600000.0,
@@ -10640,7 +9700,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b12 2191.3 nm",
                     "proj:bbox": [
                       600000.0,
@@ -10720,7 +9779,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b8a 865.6 nm",
                     "proj:bbox": [
                       600000.0,
@@ -10793,53 +9851,6 @@
                     305,
                     305
                   ],
-                  "storage_transformers": [],
-                  "zarr_format": 3
-                },
-                "spatial_ref": {
-                  "attributes": {
-                    "crs_wkt": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]",
-                    "false_easting": 500000.0,
-                    "false_northing": 0.0,
-                    "geographic_crs_name": "WGS 84",
-                    "grid_mapping_name": "transverse_mercator",
-                    "horizontal_datum_name": "World Geodetic System 1984",
-                    "inverse_flattening": 298.257223563,
-                    "latitude_of_projection_origin": 0.0,
-                    "longitude_of_central_meridian": -9.0,
-                    "longitude_of_prime_meridian": 0.0,
-                    "prime_meridian_name": "Greenwich",
-                    "projected_crs_name": "WGS 84 / UTM zone 29N",
-                    "reference_ellipsoid_name": "WGS 84",
-                    "scale_factor_at_central_meridian": 0.9996,
-                    "semi_major_axis": 6378137.0,
-                    "semi_minor_axis": 6356752.314245179,
-                    "spatial_ref": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]"
-                  },
-                  "chunk_grid": {
-                    "configuration": {
-                      "chunk_shape": []
-                    },
-                    "name": "regular"
-                  },
-                  "chunk_key_encoding": {
-                    "configuration": {
-                      "separator": "/"
-                    },
-                    "name": "default"
-                  },
-                  "codecs": [
-                    {
-                      "configuration": {
-                        "endian": "little"
-                      },
-                      "name": "bytes"
-                    }
-                  ],
-                  "data_type": "int64",
-                  "fill_value": 0,
-                  "node_type": "array",
-                  "shape": [],
                   "storage_transformers": [],
                   "zarr_format": 3
                 },
@@ -10925,7 +9936,6 @@
             },
             "r60m": {
               "attributes": {
-                "grid_mapping": "spatial_ref",
                 "proj:code": "EPSG:32629",
                 "spatial:bbox": [
                   600000.0,
@@ -10972,7 +9982,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b01 444.2 nm",
                     "proj:bbox": [
                       600000.0,
@@ -11075,7 +10084,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b02 489.0 nm",
                     "proj:bbox": [
                       600000.0,
@@ -11178,7 +10186,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b03 560.6 nm",
                     "proj:bbox": [
                       600000.0,
@@ -11281,7 +10288,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b04 666.5 nm",
                     "proj:bbox": [
                       600000.0,
@@ -11384,7 +10390,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b05 707.1 nm",
                     "proj:bbox": [
                       600000.0,
@@ -11487,7 +10492,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b06 741.1 nm",
                     "proj:bbox": [
                       600000.0,
@@ -11590,7 +10594,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b07 784.7 nm",
                     "proj:bbox": [
                       600000.0,
@@ -11693,7 +10696,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b08 834.6 nm",
                     "proj:bbox": [
                       600000.0,
@@ -11796,7 +10798,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b09 947.2 nm",
                     "proj:bbox": [
                       600000.0,
@@ -11899,7 +10900,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b11 1612.0 nm",
                     "proj:bbox": [
                       600000.0,
@@ -12002,7 +11002,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b12 2191.3 nm",
                     "proj:bbox": [
                       600000.0,
@@ -12105,7 +11104,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b8a 865.6 nm",
                     "proj:bbox": [
                       600000.0,
@@ -12201,60 +11199,6 @@
                     1830,
                     1830
                   ],
-                  "storage_transformers": [],
-                  "zarr_format": 3
-                },
-                "spatial_ref": {
-                  "attributes": {
-                    "crs_wkt": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]",
-                    "false_easting": 500000.0,
-                    "false_northing": 0.0,
-                    "geographic_crs_name": "WGS 84",
-                    "grid_mapping_name": "transverse_mercator",
-                    "horizontal_datum_name": "World Geodetic System 1984",
-                    "inverse_flattening": 298.257223563,
-                    "latitude_of_projection_origin": 0.0,
-                    "longitude_of_central_meridian": -9.0,
-                    "longitude_of_prime_meridian": 0.0,
-                    "prime_meridian_name": "Greenwich",
-                    "projected_crs_name": "WGS 84 / UTM zone 29N",
-                    "reference_ellipsoid_name": "WGS 84",
-                    "scale_factor_at_central_meridian": 0.9996,
-                    "semi_major_axis": 6378137.0,
-                    "semi_minor_axis": 6356752.314245179,
-                    "spatial_ref": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]"
-                  },
-                  "chunk_grid": {
-                    "configuration": {
-                      "chunk_shape": []
-                    },
-                    "name": "regular"
-                  },
-                  "chunk_key_encoding": {
-                    "configuration": {
-                      "separator": "/"
-                    },
-                    "name": "default"
-                  },
-                  "codecs": [
-                    {
-                      "configuration": {
-                        "endian": "little"
-                      },
-                      "name": "bytes"
-                    },
-                    {
-                      "configuration": {
-                        "checksum": false,
-                        "level": 0
-                      },
-                      "name": "zstd"
-                    }
-                  ],
-                  "data_type": "int64",
-                  "fill_value": 0,
-                  "node_type": "array",
-                  "shape": [],
                   "storage_transformers": [],
                   "zarr_format": 3
                 },
@@ -12336,7 +11280,6 @@
             },
             "r720m": {
               "attributes": {
-                "grid_mapping": "spatial_ref",
                 "proj:code": "EPSG:32629",
                 "spatial:bbox": [
                   600000.0,
@@ -12383,7 +11326,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b01 444.2 nm",
                     "proj:bbox": [
                       600000.0,
@@ -12463,7 +11405,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b02 489.0 nm",
                     "proj:bbox": [
                       600000.0,
@@ -12543,7 +11484,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b03 560.6 nm",
                     "proj:bbox": [
                       600000.0,
@@ -12623,7 +11563,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b04 666.5 nm",
                     "proj:bbox": [
                       600000.0,
@@ -12703,7 +11642,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b05 707.1 nm",
                     "proj:bbox": [
                       600000.0,
@@ -12783,7 +11721,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b06 741.1 nm",
                     "proj:bbox": [
                       600000.0,
@@ -12863,7 +11800,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b07 784.7 nm",
                     "proj:bbox": [
                       600000.0,
@@ -12943,7 +11879,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b08 834.6 nm",
                     "proj:bbox": [
                       600000.0,
@@ -13023,7 +11958,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b09 947.2 nm",
                     "proj:bbox": [
                       600000.0,
@@ -13103,7 +12037,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b11 1612.0 nm",
                     "proj:bbox": [
                       600000.0,
@@ -13183,7 +12116,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b12 2191.3 nm",
                     "proj:bbox": [
                       600000.0,
@@ -13263,7 +12195,6 @@
                   "attributes": {
                     "_FillValue": 0,
                     "add_offset": -0.1,
-                    "grid_mapping": "spatial_ref",
                     "long_name": "BOA reflectance from MSI acquisition at spectral band b8a 865.6 nm",
                     "proj:bbox": [
                       600000.0,
@@ -13336,53 +12267,6 @@
                     152,
                     152
                   ],
-                  "storage_transformers": [],
-                  "zarr_format": 3
-                },
-                "spatial_ref": {
-                  "attributes": {
-                    "crs_wkt": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]",
-                    "false_easting": 500000.0,
-                    "false_northing": 0.0,
-                    "geographic_crs_name": "WGS 84",
-                    "grid_mapping_name": "transverse_mercator",
-                    "horizontal_datum_name": "World Geodetic System 1984",
-                    "inverse_flattening": 298.257223563,
-                    "latitude_of_projection_origin": 0.0,
-                    "longitude_of_central_meridian": -9.0,
-                    "longitude_of_prime_meridian": 0.0,
-                    "prime_meridian_name": "Greenwich",
-                    "projected_crs_name": "WGS 84 / UTM zone 29N",
-                    "reference_ellipsoid_name": "WGS 84",
-                    "scale_factor_at_central_meridian": 0.9996,
-                    "semi_major_axis": 6378137.0,
-                    "semi_minor_axis": 6356752.314245179,
-                    "spatial_ref": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]"
-                  },
-                  "chunk_grid": {
-                    "configuration": {
-                      "chunk_shape": []
-                    },
-                    "name": "regular"
-                  },
-                  "chunk_key_encoding": {
-                    "configuration": {
-                      "separator": "/"
-                    },
-                    "name": "default"
-                  },
-                  "codecs": [
-                    {
-                      "configuration": {
-                        "endian": "little"
-                      },
-                      "name": "bytes"
-                    }
-                  ],
-                  "data_type": "int64",
-                  "fill_value": 0,
-                  "node_type": "array",
-                  "shape": [],
                   "storage_transformers": [],
                   "zarr_format": 3
                 },
@@ -13641,6 +12525,10 @@
               "x"
             ],
             "spatial:registration": "pixel",
+            "spatial:shape": [
+              10980,
+              10980
+            ],
             "spatial:transform": [
               10.0,
               0.0,
@@ -13676,7 +12564,6 @@
           "members": {
             "r10m": {
               "attributes": {
-                "grid_mapping": "spatial_ref",
                 "proj:code": "EPSG:32629",
                 "spatial:bbox": [
                   600000.0,
@@ -13721,7 +12608,6 @@
               "members": {
                 "aot": {
                   "attributes": {
-                    "grid_mapping": "spatial_ref",
                     "proj:bbox": [
                       600000.0,
                       4490220.0,
@@ -13815,63 +12701,8 @@
                   "storage_transformers": [],
                   "zarr_format": 3
                 },
-                "spatial_ref": {
-                  "attributes": {
-                    "crs_wkt": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]",
-                    "false_easting": 500000.0,
-                    "false_northing": 0.0,
-                    "geographic_crs_name": "WGS 84",
-                    "grid_mapping_name": "transverse_mercator",
-                    "horizontal_datum_name": "World Geodetic System 1984",
-                    "inverse_flattening": 298.257223563,
-                    "latitude_of_projection_origin": 0.0,
-                    "longitude_of_central_meridian": -9.0,
-                    "longitude_of_prime_meridian": 0.0,
-                    "prime_meridian_name": "Greenwich",
-                    "projected_crs_name": "WGS 84 / UTM zone 29N",
-                    "reference_ellipsoid_name": "WGS 84",
-                    "scale_factor_at_central_meridian": 0.9996,
-                    "semi_major_axis": 6378137.0,
-                    "semi_minor_axis": 6356752.314245179,
-                    "spatial_ref": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]"
-                  },
-                  "chunk_grid": {
-                    "configuration": {
-                      "chunk_shape": []
-                    },
-                    "name": "regular"
-                  },
-                  "chunk_key_encoding": {
-                    "configuration": {
-                      "separator": "/"
-                    },
-                    "name": "default"
-                  },
-                  "codecs": [
-                    {
-                      "configuration": {
-                        "endian": "little"
-                      },
-                      "name": "bytes"
-                    },
-                    {
-                      "configuration": {
-                        "checksum": false,
-                        "level": 0
-                      },
-                      "name": "zstd"
-                    }
-                  ],
-                  "data_type": "int64",
-                  "fill_value": 0,
-                  "node_type": "array",
-                  "shape": [],
-                  "storage_transformers": [],
-                  "zarr_format": 3
-                },
                 "wvp": {
                   "attributes": {
-                    "grid_mapping": "spatial_ref",
                     "proj:bbox": [
                       600000.0,
                       4490220.0,
@@ -14043,7 +12874,6 @@
             },
             "r120m": {
               "attributes": {
-                "grid_mapping": "spatial_ref",
                 "proj:code": "EPSG:32629",
                 "spatial:bbox": [
                   600000.0,
@@ -14088,7 +12918,6 @@
               "members": {
                 "aot": {
                   "attributes": {
-                    "grid_mapping": "spatial_ref",
                     "proj:bbox": [
                       600000.0,
                       4490220.0,
@@ -14159,56 +12988,8 @@
                   "storage_transformers": [],
                   "zarr_format": 3
                 },
-                "spatial_ref": {
-                  "attributes": {
-                    "crs_wkt": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]",
-                    "false_easting": 500000.0,
-                    "false_northing": 0.0,
-                    "geographic_crs_name": "WGS 84",
-                    "grid_mapping_name": "transverse_mercator",
-                    "horizontal_datum_name": "World Geodetic System 1984",
-                    "inverse_flattening": 298.257223563,
-                    "latitude_of_projection_origin": 0.0,
-                    "longitude_of_central_meridian": -9.0,
-                    "longitude_of_prime_meridian": 0.0,
-                    "prime_meridian_name": "Greenwich",
-                    "projected_crs_name": "WGS 84 / UTM zone 29N",
-                    "reference_ellipsoid_name": "WGS 84",
-                    "scale_factor_at_central_meridian": 0.9996,
-                    "semi_major_axis": 6378137.0,
-                    "semi_minor_axis": 6356752.314245179,
-                    "spatial_ref": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]"
-                  },
-                  "chunk_grid": {
-                    "configuration": {
-                      "chunk_shape": []
-                    },
-                    "name": "regular"
-                  },
-                  "chunk_key_encoding": {
-                    "configuration": {
-                      "separator": "/"
-                    },
-                    "name": "default"
-                  },
-                  "codecs": [
-                    {
-                      "configuration": {
-                        "endian": "little"
-                      },
-                      "name": "bytes"
-                    }
-                  ],
-                  "data_type": "int64",
-                  "fill_value": 0,
-                  "node_type": "array",
-                  "shape": [],
-                  "storage_transformers": [],
-                  "zarr_format": 3
-                },
                 "wvp": {
                   "attributes": {
-                    "grid_mapping": "spatial_ref",
                     "proj:bbox": [
                       600000.0,
                       4490220.0,
@@ -14361,7 +13142,6 @@
             },
             "r20m": {
               "attributes": {
-                "grid_mapping": "spatial_ref",
                 "proj:code": "EPSG:32629",
                 "spatial:bbox": [
                   600000.0,
@@ -14406,7 +13186,6 @@
               "members": {
                 "aot": {
                   "attributes": {
-                    "grid_mapping": "spatial_ref",
                     "proj:bbox": [
                       600000.0,
                       4490220.0,
@@ -14500,63 +13279,8 @@
                   "storage_transformers": [],
                   "zarr_format": 3
                 },
-                "spatial_ref": {
-                  "attributes": {
-                    "crs_wkt": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]",
-                    "false_easting": 500000.0,
-                    "false_northing": 0.0,
-                    "geographic_crs_name": "WGS 84",
-                    "grid_mapping_name": "transverse_mercator",
-                    "horizontal_datum_name": "World Geodetic System 1984",
-                    "inverse_flattening": 298.257223563,
-                    "latitude_of_projection_origin": 0.0,
-                    "longitude_of_central_meridian": -9.0,
-                    "longitude_of_prime_meridian": 0.0,
-                    "prime_meridian_name": "Greenwich",
-                    "projected_crs_name": "WGS 84 / UTM zone 29N",
-                    "reference_ellipsoid_name": "WGS 84",
-                    "scale_factor_at_central_meridian": 0.9996,
-                    "semi_major_axis": 6378137.0,
-                    "semi_minor_axis": 6356752.314245179,
-                    "spatial_ref": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]"
-                  },
-                  "chunk_grid": {
-                    "configuration": {
-                      "chunk_shape": []
-                    },
-                    "name": "regular"
-                  },
-                  "chunk_key_encoding": {
-                    "configuration": {
-                      "separator": "/"
-                    },
-                    "name": "default"
-                  },
-                  "codecs": [
-                    {
-                      "configuration": {
-                        "endian": "little"
-                      },
-                      "name": "bytes"
-                    },
-                    {
-                      "configuration": {
-                        "checksum": false,
-                        "level": 0
-                      },
-                      "name": "zstd"
-                    }
-                  ],
-                  "data_type": "int64",
-                  "fill_value": 0,
-                  "node_type": "array",
-                  "shape": [],
-                  "storage_transformers": [],
-                  "zarr_format": 3
-                },
                 "wvp": {
                   "attributes": {
-                    "grid_mapping": "spatial_ref",
                     "proj:bbox": [
                       600000.0,
                       4490220.0,
@@ -14728,7 +13452,6 @@
             },
             "r360m": {
               "attributes": {
-                "grid_mapping": "spatial_ref",
                 "proj:code": "EPSG:32629",
                 "spatial:bbox": [
                   600000.0,
@@ -14773,7 +13496,6 @@
               "members": {
                 "aot": {
                   "attributes": {
-                    "grid_mapping": "spatial_ref",
                     "proj:bbox": [
                       600000.0,
                       4490220.0,
@@ -14844,56 +13566,8 @@
                   "storage_transformers": [],
                   "zarr_format": 3
                 },
-                "spatial_ref": {
-                  "attributes": {
-                    "crs_wkt": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]",
-                    "false_easting": 500000.0,
-                    "false_northing": 0.0,
-                    "geographic_crs_name": "WGS 84",
-                    "grid_mapping_name": "transverse_mercator",
-                    "horizontal_datum_name": "World Geodetic System 1984",
-                    "inverse_flattening": 298.257223563,
-                    "latitude_of_projection_origin": 0.0,
-                    "longitude_of_central_meridian": -9.0,
-                    "longitude_of_prime_meridian": 0.0,
-                    "prime_meridian_name": "Greenwich",
-                    "projected_crs_name": "WGS 84 / UTM zone 29N",
-                    "reference_ellipsoid_name": "WGS 84",
-                    "scale_factor_at_central_meridian": 0.9996,
-                    "semi_major_axis": 6378137.0,
-                    "semi_minor_axis": 6356752.314245179,
-                    "spatial_ref": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]"
-                  },
-                  "chunk_grid": {
-                    "configuration": {
-                      "chunk_shape": []
-                    },
-                    "name": "regular"
-                  },
-                  "chunk_key_encoding": {
-                    "configuration": {
-                      "separator": "/"
-                    },
-                    "name": "default"
-                  },
-                  "codecs": [
-                    {
-                      "configuration": {
-                        "endian": "little"
-                      },
-                      "name": "bytes"
-                    }
-                  ],
-                  "data_type": "int64",
-                  "fill_value": 0,
-                  "node_type": "array",
-                  "shape": [],
-                  "storage_transformers": [],
-                  "zarr_format": 3
-                },
                 "wvp": {
                   "attributes": {
-                    "grid_mapping": "spatial_ref",
                     "proj:bbox": [
                       600000.0,
                       4490220.0,
@@ -15046,7 +13720,6 @@
             },
             "r60m": {
               "attributes": {
-                "grid_mapping": "spatial_ref",
                 "proj:code": "EPSG:32629",
                 "spatial:bbox": [
                   600000.0,
@@ -15091,7 +13764,6 @@
               "members": {
                 "aot": {
                   "attributes": {
-                    "grid_mapping": "spatial_ref",
                     "proj:bbox": [
                       600000.0,
                       4490220.0,
@@ -15185,63 +13857,8 @@
                   "storage_transformers": [],
                   "zarr_format": 3
                 },
-                "spatial_ref": {
-                  "attributes": {
-                    "crs_wkt": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]",
-                    "false_easting": 500000.0,
-                    "false_northing": 0.0,
-                    "geographic_crs_name": "WGS 84",
-                    "grid_mapping_name": "transverse_mercator",
-                    "horizontal_datum_name": "World Geodetic System 1984",
-                    "inverse_flattening": 298.257223563,
-                    "latitude_of_projection_origin": 0.0,
-                    "longitude_of_central_meridian": -9.0,
-                    "longitude_of_prime_meridian": 0.0,
-                    "prime_meridian_name": "Greenwich",
-                    "projected_crs_name": "WGS 84 / UTM zone 29N",
-                    "reference_ellipsoid_name": "WGS 84",
-                    "scale_factor_at_central_meridian": 0.9996,
-                    "semi_major_axis": 6378137.0,
-                    "semi_minor_axis": 6356752.314245179,
-                    "spatial_ref": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]"
-                  },
-                  "chunk_grid": {
-                    "configuration": {
-                      "chunk_shape": []
-                    },
-                    "name": "regular"
-                  },
-                  "chunk_key_encoding": {
-                    "configuration": {
-                      "separator": "/"
-                    },
-                    "name": "default"
-                  },
-                  "codecs": [
-                    {
-                      "configuration": {
-                        "endian": "little"
-                      },
-                      "name": "bytes"
-                    },
-                    {
-                      "configuration": {
-                        "checksum": false,
-                        "level": 0
-                      },
-                      "name": "zstd"
-                    }
-                  ],
-                  "data_type": "int64",
-                  "fill_value": 0,
-                  "node_type": "array",
-                  "shape": [],
-                  "storage_transformers": [],
-                  "zarr_format": 3
-                },
                 "wvp": {
                   "attributes": {
-                    "grid_mapping": "spatial_ref",
                     "proj:bbox": [
                       600000.0,
                       4490220.0,
@@ -15413,7 +14030,6 @@
             },
             "r720m": {
               "attributes": {
-                "grid_mapping": "spatial_ref",
                 "proj:code": "EPSG:32629",
                 "spatial:bbox": [
                   600000.0,
@@ -15458,7 +14074,6 @@
               "members": {
                 "aot": {
                   "attributes": {
-                    "grid_mapping": "spatial_ref",
                     "proj:bbox": [
                       600000.0,
                       4490220.0,
@@ -15529,56 +14144,8 @@
                   "storage_transformers": [],
                   "zarr_format": 3
                 },
-                "spatial_ref": {
-                  "attributes": {
-                    "crs_wkt": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]",
-                    "false_easting": 500000.0,
-                    "false_northing": 0.0,
-                    "geographic_crs_name": "WGS 84",
-                    "grid_mapping_name": "transverse_mercator",
-                    "horizontal_datum_name": "World Geodetic System 1984",
-                    "inverse_flattening": 298.257223563,
-                    "latitude_of_projection_origin": 0.0,
-                    "longitude_of_central_meridian": -9.0,
-                    "longitude_of_prime_meridian": 0.0,
-                    "prime_meridian_name": "Greenwich",
-                    "projected_crs_name": "WGS 84 / UTM zone 29N",
-                    "reference_ellipsoid_name": "WGS 84",
-                    "scale_factor_at_central_meridian": 0.9996,
-                    "semi_major_axis": 6378137.0,
-                    "semi_minor_axis": 6356752.314245179,
-                    "spatial_ref": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]"
-                  },
-                  "chunk_grid": {
-                    "configuration": {
-                      "chunk_shape": []
-                    },
-                    "name": "regular"
-                  },
-                  "chunk_key_encoding": {
-                    "configuration": {
-                      "separator": "/"
-                    },
-                    "name": "default"
-                  },
-                  "codecs": [
-                    {
-                      "configuration": {
-                        "endian": "little"
-                      },
-                      "name": "bytes"
-                    }
-                  ],
-                  "data_type": "int64",
-                  "fill_value": 0,
-                  "node_type": "array",
-                  "shape": [],
-                  "storage_transformers": [],
-                  "zarr_format": 3
-                },
                 "wvp": {
                   "attributes": {
-                    "grid_mapping": "spatial_ref",
                     "proj:bbox": [
                       600000.0,
                       4490220.0,
@@ -15738,7 +14305,6 @@
           "members": {
             "r10m": {
               "attributes": {
-                "grid_mapping": "spatial_ref",
                 "proj:code": "EPSG:32629",
                 "spatial:bbox": [
                   600000.0,
@@ -15783,7 +14349,6 @@
               "members": {
                 "b02": {
                   "attributes": {
-                    "dtype": "<u1",
                     "flag_masks": [
                       1,
                       2,
@@ -15794,17 +14359,7 @@
                       64,
                       128
                     ],
-                    "flag_meanings": [
-                      "ANC_LOST",
-                      "ANC_DEG",
-                      "MSI_LOST",
-                      "MSI_DEG",
-                      "QT_DEFECTIVE_PIXELS",
-                      "QT_NODATA_PIXELS",
-                      "QT_PARTIALLY_CORRECTED_PIXELS",
-                      "QT_SATURATED_PIXELS_L1A"
-                    ],
-                    "grid_mapping": "spatial_ref",
+                    "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG QT_DEFECTIVE_PIXELS QT_NODATA_PIXELS QT_PARTIALLY_CORRECTED_PIXELS QT_SATURATED_PIXELS_L1A",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "proj:bbox": [
                       600000.0,
@@ -15898,7 +14453,6 @@
                 },
                 "b03": {
                   "attributes": {
-                    "dtype": "<u1",
                     "flag_masks": [
                       1,
                       2,
@@ -15909,17 +14463,7 @@
                       64,
                       128
                     ],
-                    "flag_meanings": [
-                      "ANC_LOST",
-                      "ANC_DEG",
-                      "MSI_LOST",
-                      "MSI_DEG",
-                      "QT_DEFECTIVE_PIXELS",
-                      "QT_NODATA_PIXELS",
-                      "QT_PARTIALLY_CORRECTED_PIXELS",
-                      "QT_SATURATED_PIXELS_L1A"
-                    ],
-                    "grid_mapping": "spatial_ref",
+                    "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG QT_DEFECTIVE_PIXELS QT_NODATA_PIXELS QT_PARTIALLY_CORRECTED_PIXELS QT_SATURATED_PIXELS_L1A",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "proj:bbox": [
                       600000.0,
@@ -16013,7 +14557,6 @@
                 },
                 "b04": {
                   "attributes": {
-                    "dtype": "<u1",
                     "flag_masks": [
                       1,
                       2,
@@ -16024,17 +14567,7 @@
                       64,
                       128
                     ],
-                    "flag_meanings": [
-                      "ANC_LOST",
-                      "ANC_DEG",
-                      "MSI_LOST",
-                      "MSI_DEG",
-                      "QT_DEFECTIVE_PIXELS",
-                      "QT_NODATA_PIXELS",
-                      "QT_PARTIALLY_CORRECTED_PIXELS",
-                      "QT_SATURATED_PIXELS_L1A"
-                    ],
-                    "grid_mapping": "spatial_ref",
+                    "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG QT_DEFECTIVE_PIXELS QT_NODATA_PIXELS QT_PARTIALLY_CORRECTED_PIXELS QT_SATURATED_PIXELS_L1A",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "proj:bbox": [
                       600000.0,
@@ -16128,7 +14661,6 @@
                 },
                 "b08": {
                   "attributes": {
-                    "dtype": "<u1",
                     "flag_masks": [
                       1,
                       2,
@@ -16139,17 +14671,7 @@
                       64,
                       128
                     ],
-                    "flag_meanings": [
-                      "ANC_LOST",
-                      "ANC_DEG",
-                      "MSI_LOST",
-                      "MSI_DEG",
-                      "QT_DEFECTIVE_PIXELS",
-                      "QT_NODATA_PIXELS",
-                      "QT_PARTIALLY_CORRECTED_PIXELS",
-                      "QT_SATURATED_PIXELS_L1A"
-                    ],
-                    "grid_mapping": "spatial_ref",
+                    "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG QT_DEFECTIVE_PIXELS QT_NODATA_PIXELS QT_PARTIALLY_CORRECTED_PIXELS QT_SATURATED_PIXELS_L1A",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "proj:bbox": [
                       600000.0,
@@ -16241,60 +14763,6 @@
                   "storage_transformers": [],
                   "zarr_format": 3
                 },
-                "spatial_ref": {
-                  "attributes": {
-                    "crs_wkt": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]",
-                    "false_easting": 500000.0,
-                    "false_northing": 0.0,
-                    "geographic_crs_name": "WGS 84",
-                    "grid_mapping_name": "transverse_mercator",
-                    "horizontal_datum_name": "World Geodetic System 1984",
-                    "inverse_flattening": 298.257223563,
-                    "latitude_of_projection_origin": 0.0,
-                    "longitude_of_central_meridian": -9.0,
-                    "longitude_of_prime_meridian": 0.0,
-                    "prime_meridian_name": "Greenwich",
-                    "projected_crs_name": "WGS 84 / UTM zone 29N",
-                    "reference_ellipsoid_name": "WGS 84",
-                    "scale_factor_at_central_meridian": 0.9996,
-                    "semi_major_axis": 6378137.0,
-                    "semi_minor_axis": 6356752.314245179,
-                    "spatial_ref": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]"
-                  },
-                  "chunk_grid": {
-                    "configuration": {
-                      "chunk_shape": []
-                    },
-                    "name": "regular"
-                  },
-                  "chunk_key_encoding": {
-                    "configuration": {
-                      "separator": "/"
-                    },
-                    "name": "default"
-                  },
-                  "codecs": [
-                    {
-                      "configuration": {
-                        "endian": "little"
-                      },
-                      "name": "bytes"
-                    },
-                    {
-                      "configuration": {
-                        "checksum": false,
-                        "level": 0
-                      },
-                      "name": "zstd"
-                    }
-                  ],
-                  "data_type": "int64",
-                  "fill_value": 0,
-                  "node_type": "array",
-                  "shape": [],
-                  "storage_transformers": [],
-                  "zarr_format": 3
-                },
                 "x": {
                   "attributes": {},
                   "chunk_grid": {
@@ -16373,7 +14841,6 @@
             },
             "r20m": {
               "attributes": {
-                "grid_mapping": "spatial_ref",
                 "proj:code": "EPSG:32629",
                 "spatial:bbox": [
                   600000.0,
@@ -16418,7 +14885,6 @@
               "members": {
                 "b05": {
                   "attributes": {
-                    "dtype": "<u1",
                     "flag_masks": [
                       1,
                       2,
@@ -16429,17 +14895,7 @@
                       64,
                       128
                     ],
-                    "flag_meanings": [
-                      "ANC_LOST",
-                      "ANC_DEG",
-                      "MSI_LOST",
-                      "MSI_DEG",
-                      "QT_DEFECTIVE_PIXELS",
-                      "QT_NODATA_PIXELS",
-                      "QT_PARTIALLY_CORRECTED_PIXELS",
-                      "QT_SATURATED_PIXELS_L1A"
-                    ],
-                    "grid_mapping": "spatial_ref",
+                    "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG QT_DEFECTIVE_PIXELS QT_NODATA_PIXELS QT_PARTIALLY_CORRECTED_PIXELS QT_SATURATED_PIXELS_L1A",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "proj:bbox": [
                       600000.0,
@@ -16533,7 +14989,6 @@
                 },
                 "b06": {
                   "attributes": {
-                    "dtype": "<u1",
                     "flag_masks": [
                       1,
                       2,
@@ -16544,17 +14999,7 @@
                       64,
                       128
                     ],
-                    "flag_meanings": [
-                      "ANC_LOST",
-                      "ANC_DEG",
-                      "MSI_LOST",
-                      "MSI_DEG",
-                      "QT_DEFECTIVE_PIXELS",
-                      "QT_NODATA_PIXELS",
-                      "QT_PARTIALLY_CORRECTED_PIXELS",
-                      "QT_SATURATED_PIXELS_L1A"
-                    ],
-                    "grid_mapping": "spatial_ref",
+                    "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG QT_DEFECTIVE_PIXELS QT_NODATA_PIXELS QT_PARTIALLY_CORRECTED_PIXELS QT_SATURATED_PIXELS_L1A",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "proj:bbox": [
                       600000.0,
@@ -16648,7 +15093,6 @@
                 },
                 "b07": {
                   "attributes": {
-                    "dtype": "<u1",
                     "flag_masks": [
                       1,
                       2,
@@ -16659,17 +15103,7 @@
                       64,
                       128
                     ],
-                    "flag_meanings": [
-                      "ANC_LOST",
-                      "ANC_DEG",
-                      "MSI_LOST",
-                      "MSI_DEG",
-                      "QT_DEFECTIVE_PIXELS",
-                      "QT_NODATA_PIXELS",
-                      "QT_PARTIALLY_CORRECTED_PIXELS",
-                      "QT_SATURATED_PIXELS_L1A"
-                    ],
-                    "grid_mapping": "spatial_ref",
+                    "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG QT_DEFECTIVE_PIXELS QT_NODATA_PIXELS QT_PARTIALLY_CORRECTED_PIXELS QT_SATURATED_PIXELS_L1A",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "proj:bbox": [
                       600000.0,
@@ -16763,7 +15197,6 @@
                 },
                 "b11": {
                   "attributes": {
-                    "dtype": "<u1",
                     "flag_masks": [
                       1,
                       2,
@@ -16774,17 +15207,7 @@
                       64,
                       128
                     ],
-                    "flag_meanings": [
-                      "ANC_LOST",
-                      "ANC_DEG",
-                      "MSI_LOST",
-                      "MSI_DEG",
-                      "QT_DEFECTIVE_PIXELS",
-                      "QT_NODATA_PIXELS",
-                      "QT_PARTIALLY_CORRECTED_PIXELS",
-                      "QT_SATURATED_PIXELS_L1A"
-                    ],
-                    "grid_mapping": "spatial_ref",
+                    "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG QT_DEFECTIVE_PIXELS QT_NODATA_PIXELS QT_PARTIALLY_CORRECTED_PIXELS QT_SATURATED_PIXELS_L1A",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "proj:bbox": [
                       600000.0,
@@ -16878,7 +15301,6 @@
                 },
                 "b12": {
                   "attributes": {
-                    "dtype": "<u1",
                     "flag_masks": [
                       1,
                       2,
@@ -16889,17 +15311,7 @@
                       64,
                       128
                     ],
-                    "flag_meanings": [
-                      "ANC_LOST",
-                      "ANC_DEG",
-                      "MSI_LOST",
-                      "MSI_DEG",
-                      "QT_DEFECTIVE_PIXELS",
-                      "QT_NODATA_PIXELS",
-                      "QT_PARTIALLY_CORRECTED_PIXELS",
-                      "QT_SATURATED_PIXELS_L1A"
-                    ],
-                    "grid_mapping": "spatial_ref",
+                    "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG QT_DEFECTIVE_PIXELS QT_NODATA_PIXELS QT_PARTIALLY_CORRECTED_PIXELS QT_SATURATED_PIXELS_L1A",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "proj:bbox": [
                       600000.0,
@@ -16993,7 +15405,6 @@
                 },
                 "b8a": {
                   "attributes": {
-                    "dtype": "<u1",
                     "flag_masks": [
                       1,
                       2,
@@ -17004,17 +15415,7 @@
                       64,
                       128
                     ],
-                    "flag_meanings": [
-                      "ANC_LOST",
-                      "ANC_DEG",
-                      "MSI_LOST",
-                      "MSI_DEG",
-                      "QT_DEFECTIVE_PIXELS",
-                      "QT_NODATA_PIXELS",
-                      "QT_PARTIALLY_CORRECTED_PIXELS",
-                      "QT_SATURATED_PIXELS_L1A"
-                    ],
-                    "grid_mapping": "spatial_ref",
+                    "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG QT_DEFECTIVE_PIXELS QT_NODATA_PIXELS QT_PARTIALLY_CORRECTED_PIXELS QT_SATURATED_PIXELS_L1A",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "proj:bbox": [
                       600000.0,
@@ -17106,60 +15507,6 @@
                   "storage_transformers": [],
                   "zarr_format": 3
                 },
-                "spatial_ref": {
-                  "attributes": {
-                    "crs_wkt": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]",
-                    "false_easting": 500000.0,
-                    "false_northing": 0.0,
-                    "geographic_crs_name": "WGS 84",
-                    "grid_mapping_name": "transverse_mercator",
-                    "horizontal_datum_name": "World Geodetic System 1984",
-                    "inverse_flattening": 298.257223563,
-                    "latitude_of_projection_origin": 0.0,
-                    "longitude_of_central_meridian": -9.0,
-                    "longitude_of_prime_meridian": 0.0,
-                    "prime_meridian_name": "Greenwich",
-                    "projected_crs_name": "WGS 84 / UTM zone 29N",
-                    "reference_ellipsoid_name": "WGS 84",
-                    "scale_factor_at_central_meridian": 0.9996,
-                    "semi_major_axis": 6378137.0,
-                    "semi_minor_axis": 6356752.314245179,
-                    "spatial_ref": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]"
-                  },
-                  "chunk_grid": {
-                    "configuration": {
-                      "chunk_shape": []
-                    },
-                    "name": "regular"
-                  },
-                  "chunk_key_encoding": {
-                    "configuration": {
-                      "separator": "/"
-                    },
-                    "name": "default"
-                  },
-                  "codecs": [
-                    {
-                      "configuration": {
-                        "endian": "little"
-                      },
-                      "name": "bytes"
-                    },
-                    {
-                      "configuration": {
-                        "checksum": false,
-                        "level": 0
-                      },
-                      "name": "zstd"
-                    }
-                  ],
-                  "data_type": "int64",
-                  "fill_value": 0,
-                  "node_type": "array",
-                  "shape": [],
-                  "storage_transformers": [],
-                  "zarr_format": 3
-                },
                 "x": {
                   "attributes": {},
                   "chunk_grid": {
@@ -17238,7 +15585,6 @@
             },
             "r60m": {
               "attributes": {
-                "grid_mapping": "spatial_ref",
                 "proj:code": "EPSG:32629",
                 "spatial:bbox": [
                   600000.0,
@@ -17283,7 +15629,6 @@
               "members": {
                 "b01": {
                   "attributes": {
-                    "dtype": "<u1",
                     "flag_masks": [
                       1,
                       2,
@@ -17294,17 +15639,7 @@
                       64,
                       128
                     ],
-                    "flag_meanings": [
-                      "ANC_LOST",
-                      "ANC_DEG",
-                      "MSI_LOST",
-                      "MSI_DEG",
-                      "QT_DEFECTIVE_PIXELS",
-                      "QT_NODATA_PIXELS",
-                      "QT_PARTIALLY_CORRECTED_PIXELS",
-                      "QT_SATURATED_PIXELS_L1A"
-                    ],
-                    "grid_mapping": "spatial_ref",
+                    "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG QT_DEFECTIVE_PIXELS QT_NODATA_PIXELS QT_PARTIALLY_CORRECTED_PIXELS QT_SATURATED_PIXELS_L1A",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "proj:bbox": [
                       600000.0,
@@ -17398,7 +15733,6 @@
                 },
                 "b09": {
                   "attributes": {
-                    "dtype": "<u1",
                     "flag_masks": [
                       1,
                       2,
@@ -17409,17 +15743,7 @@
                       64,
                       128
                     ],
-                    "flag_meanings": [
-                      "ANC_LOST",
-                      "ANC_DEG",
-                      "MSI_LOST",
-                      "MSI_DEG",
-                      "QT_DEFECTIVE_PIXELS",
-                      "QT_NODATA_PIXELS",
-                      "QT_PARTIALLY_CORRECTED_PIXELS",
-                      "QT_SATURATED_PIXELS_L1A"
-                    ],
-                    "grid_mapping": "spatial_ref",
+                    "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG QT_DEFECTIVE_PIXELS QT_NODATA_PIXELS QT_PARTIALLY_CORRECTED_PIXELS QT_SATURATED_PIXELS_L1A",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "proj:bbox": [
                       600000.0,
@@ -17513,7 +15837,6 @@
                 },
                 "b10": {
                   "attributes": {
-                    "dtype": "<u1",
                     "flag_masks": [
                       1,
                       2,
@@ -17524,17 +15847,7 @@
                       64,
                       128
                     ],
-                    "flag_meanings": [
-                      "ANC_LOST",
-                      "ANC_DEG",
-                      "MSI_LOST",
-                      "MSI_DEG",
-                      "QT_DEFECTIVE_PIXELS",
-                      "QT_NODATA_PIXELS",
-                      "QT_PARTIALLY_CORRECTED_PIXELS",
-                      "QT_SATURATED_PIXELS_L1A"
-                    ],
-                    "grid_mapping": "spatial_ref",
+                    "flag_meanings": "ANC_LOST ANC_DEG MSI_LOST MSI_DEG QT_DEFECTIVE_PIXELS QT_NODATA_PIXELS QT_PARTIALLY_CORRECTED_PIXELS QT_SATURATED_PIXELS_L1A",
                     "long_name": "quality mask provided in the final reference frame (ground geometry)",
                     "proj:bbox": [
                       600000.0,
@@ -17623,60 +15936,6 @@
                     1830,
                     1830
                   ],
-                  "storage_transformers": [],
-                  "zarr_format": 3
-                },
-                "spatial_ref": {
-                  "attributes": {
-                    "crs_wkt": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]",
-                    "false_easting": 500000.0,
-                    "false_northing": 0.0,
-                    "geographic_crs_name": "WGS 84",
-                    "grid_mapping_name": "transverse_mercator",
-                    "horizontal_datum_name": "World Geodetic System 1984",
-                    "inverse_flattening": 298.257223563,
-                    "latitude_of_projection_origin": 0.0,
-                    "longitude_of_central_meridian": -9.0,
-                    "longitude_of_prime_meridian": 0.0,
-                    "prime_meridian_name": "Greenwich",
-                    "projected_crs_name": "WGS 84 / UTM zone 29N",
-                    "reference_ellipsoid_name": "WGS 84",
-                    "scale_factor_at_central_meridian": 0.9996,
-                    "semi_major_axis": 6378137.0,
-                    "semi_minor_axis": 6356752.314245179,
-                    "spatial_ref": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]"
-                  },
-                  "chunk_grid": {
-                    "configuration": {
-                      "chunk_shape": []
-                    },
-                    "name": "regular"
-                  },
-                  "chunk_key_encoding": {
-                    "configuration": {
-                      "separator": "/"
-                    },
-                    "name": "default"
-                  },
-                  "codecs": [
-                    {
-                      "configuration": {
-                        "endian": "little"
-                      },
-                      "name": "bytes"
-                    },
-                    {
-                      "configuration": {
-                        "checksum": false,
-                        "level": 0
-                      },
-                      "name": "zstd"
-                    }
-                  ],
-                  "data_type": "int64",
-                  "fill_value": 0,
-                  "node_type": "array",
-                  "shape": [],
                   "storage_transformers": [],
                   "zarr_format": 3
                 },
@@ -17898,6 +16157,10 @@
               "x"
             ],
             "spatial:registration": "pixel",
+            "spatial:shape": [
+              5490,
+              5490
+            ],
             "spatial:transform": [
               20.0,
               0.0,
@@ -17933,7 +16196,6 @@
           "members": {
             "r120m": {
               "attributes": {
-                "grid_mapping": "spatial_ref",
                 "proj:code": "EPSG:32629",
                 "spatial:bbox": [
                   600000.0,
@@ -17979,7 +16241,6 @@
                 "cld": {
                   "attributes": {
                     "coordinates": "band",
-                    "grid_mapping": "spatial_ref",
                     "proj:bbox": [
                       600000.0,
                       4490220.0,
@@ -18050,7 +16311,6 @@
                 "snw": {
                   "attributes": {
                     "coordinates": "band",
-                    "grid_mapping": "spatial_ref",
                     "proj:bbox": [
                       600000.0,
                       4490220.0,
@@ -18115,53 +16375,6 @@
                     915,
                     915
                   ],
-                  "storage_transformers": [],
-                  "zarr_format": 3
-                },
-                "spatial_ref": {
-                  "attributes": {
-                    "crs_wkt": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]",
-                    "false_easting": 500000.0,
-                    "false_northing": 0.0,
-                    "geographic_crs_name": "WGS 84",
-                    "grid_mapping_name": "transverse_mercator",
-                    "horizontal_datum_name": "World Geodetic System 1984",
-                    "inverse_flattening": 298.257223563,
-                    "latitude_of_projection_origin": 0.0,
-                    "longitude_of_central_meridian": -9.0,
-                    "longitude_of_prime_meridian": 0.0,
-                    "prime_meridian_name": "Greenwich",
-                    "projected_crs_name": "WGS 84 / UTM zone 29N",
-                    "reference_ellipsoid_name": "WGS 84",
-                    "scale_factor_at_central_meridian": 0.9996,
-                    "semi_major_axis": 6378137.0,
-                    "semi_minor_axis": 6356752.314245179,
-                    "spatial_ref": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]"
-                  },
-                  "chunk_grid": {
-                    "configuration": {
-                      "chunk_shape": []
-                    },
-                    "name": "regular"
-                  },
-                  "chunk_key_encoding": {
-                    "configuration": {
-                      "separator": "/"
-                    },
-                    "name": "default"
-                  },
-                  "codecs": [
-                    {
-                      "configuration": {
-                        "endian": "little"
-                      },
-                      "name": "bytes"
-                    }
-                  ],
-                  "data_type": "int64",
-                  "fill_value": 0,
-                  "node_type": "array",
-                  "shape": [],
                   "storage_transformers": [],
                   "zarr_format": 3
                 },
@@ -18247,7 +16460,6 @@
             },
             "r20m": {
               "attributes": {
-                "grid_mapping": "spatial_ref",
                 "proj:code": "EPSG:32629",
                 "spatial:bbox": [
                   600000.0,
@@ -18293,7 +16505,6 @@
                 "cld": {
                   "attributes": {
                     "coordinates": "band",
-                    "grid_mapping": "spatial_ref",
                     "proj:bbox": [
                       600000.0,
                       4490220.0,
@@ -18387,7 +16598,6 @@
                 "snw": {
                   "attributes": {
                     "coordinates": "band",
-                    "grid_mapping": "spatial_ref",
                     "proj:bbox": [
                       600000.0,
                       4490220.0,
@@ -18475,60 +16685,6 @@
                     5490,
                     5490
                   ],
-                  "storage_transformers": [],
-                  "zarr_format": 3
-                },
-                "spatial_ref": {
-                  "attributes": {
-                    "crs_wkt": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]",
-                    "false_easting": 500000.0,
-                    "false_northing": 0.0,
-                    "geographic_crs_name": "WGS 84",
-                    "grid_mapping_name": "transverse_mercator",
-                    "horizontal_datum_name": "World Geodetic System 1984",
-                    "inverse_flattening": 298.257223563,
-                    "latitude_of_projection_origin": 0.0,
-                    "longitude_of_central_meridian": -9.0,
-                    "longitude_of_prime_meridian": 0.0,
-                    "prime_meridian_name": "Greenwich",
-                    "projected_crs_name": "WGS 84 / UTM zone 29N",
-                    "reference_ellipsoid_name": "WGS 84",
-                    "scale_factor_at_central_meridian": 0.9996,
-                    "semi_major_axis": 6378137.0,
-                    "semi_minor_axis": 6356752.314245179,
-                    "spatial_ref": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]"
-                  },
-                  "chunk_grid": {
-                    "configuration": {
-                      "chunk_shape": []
-                    },
-                    "name": "regular"
-                  },
-                  "chunk_key_encoding": {
-                    "configuration": {
-                      "separator": "/"
-                    },
-                    "name": "default"
-                  },
-                  "codecs": [
-                    {
-                      "configuration": {
-                        "endian": "little"
-                      },
-                      "name": "bytes"
-                    },
-                    {
-                      "configuration": {
-                        "checksum": false,
-                        "level": 0
-                      },
-                      "name": "zstd"
-                    }
-                  ],
-                  "data_type": "int64",
-                  "fill_value": 0,
-                  "node_type": "array",
-                  "shape": [],
                   "storage_transformers": [],
                   "zarr_format": 3
                 },
@@ -18610,7 +16766,6 @@
             },
             "r360m": {
               "attributes": {
-                "grid_mapping": "spatial_ref",
                 "proj:code": "EPSG:32629",
                 "spatial:bbox": [
                   600000.0,
@@ -18656,7 +16811,6 @@
                 "cld": {
                   "attributes": {
                     "coordinates": "band",
-                    "grid_mapping": "spatial_ref",
                     "proj:bbox": [
                       600000.0,
                       4490220.0,
@@ -18727,7 +16881,6 @@
                 "snw": {
                   "attributes": {
                     "coordinates": "band",
-                    "grid_mapping": "spatial_ref",
                     "proj:bbox": [
                       600000.0,
                       4490220.0,
@@ -18792,53 +16945,6 @@
                     305,
                     305
                   ],
-                  "storage_transformers": [],
-                  "zarr_format": 3
-                },
-                "spatial_ref": {
-                  "attributes": {
-                    "crs_wkt": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]",
-                    "false_easting": 500000.0,
-                    "false_northing": 0.0,
-                    "geographic_crs_name": "WGS 84",
-                    "grid_mapping_name": "transverse_mercator",
-                    "horizontal_datum_name": "World Geodetic System 1984",
-                    "inverse_flattening": 298.257223563,
-                    "latitude_of_projection_origin": 0.0,
-                    "longitude_of_central_meridian": -9.0,
-                    "longitude_of_prime_meridian": 0.0,
-                    "prime_meridian_name": "Greenwich",
-                    "projected_crs_name": "WGS 84 / UTM zone 29N",
-                    "reference_ellipsoid_name": "WGS 84",
-                    "scale_factor_at_central_meridian": 0.9996,
-                    "semi_major_axis": 6378137.0,
-                    "semi_minor_axis": 6356752.314245179,
-                    "spatial_ref": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]"
-                  },
-                  "chunk_grid": {
-                    "configuration": {
-                      "chunk_shape": []
-                    },
-                    "name": "regular"
-                  },
-                  "chunk_key_encoding": {
-                    "configuration": {
-                      "separator": "/"
-                    },
-                    "name": "default"
-                  },
-                  "codecs": [
-                    {
-                      "configuration": {
-                        "endian": "little"
-                      },
-                      "name": "bytes"
-                    }
-                  ],
-                  "data_type": "int64",
-                  "fill_value": 0,
-                  "node_type": "array",
-                  "shape": [],
                   "storage_transformers": [],
                   "zarr_format": 3
                 },
@@ -18924,7 +17030,6 @@
             },
             "r60m": {
               "attributes": {
-                "grid_mapping": "spatial_ref",
                 "proj:code": "EPSG:32629",
                 "spatial:bbox": [
                   600000.0,
@@ -18970,7 +17075,6 @@
                 "cld": {
                   "attributes": {
                     "coordinates": "band",
-                    "grid_mapping": "spatial_ref",
                     "proj:bbox": [
                       600000.0,
                       4490220.0,
@@ -19064,7 +17168,6 @@
                 "snw": {
                   "attributes": {
                     "coordinates": "band",
-                    "grid_mapping": "spatial_ref",
                     "proj:bbox": [
                       600000.0,
                       4490220.0,
@@ -19152,53 +17255,6 @@
                     1830,
                     1830
                   ],
-                  "storage_transformers": [],
-                  "zarr_format": 3
-                },
-                "spatial_ref": {
-                  "attributes": {
-                    "crs_wkt": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]",
-                    "false_easting": 500000.0,
-                    "false_northing": 0.0,
-                    "geographic_crs_name": "WGS 84",
-                    "grid_mapping_name": "transverse_mercator",
-                    "horizontal_datum_name": "World Geodetic System 1984",
-                    "inverse_flattening": 298.257223563,
-                    "latitude_of_projection_origin": 0.0,
-                    "longitude_of_central_meridian": -9.0,
-                    "longitude_of_prime_meridian": 0.0,
-                    "prime_meridian_name": "Greenwich",
-                    "projected_crs_name": "WGS 84 / UTM zone 29N",
-                    "reference_ellipsoid_name": "WGS 84",
-                    "scale_factor_at_central_meridian": 0.9996,
-                    "semi_major_axis": 6378137.0,
-                    "semi_minor_axis": 6356752.314245179,
-                    "spatial_ref": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]"
-                  },
-                  "chunk_grid": {
-                    "configuration": {
-                      "chunk_shape": []
-                    },
-                    "name": "regular"
-                  },
-                  "chunk_key_encoding": {
-                    "configuration": {
-                      "separator": "/"
-                    },
-                    "name": "default"
-                  },
-                  "codecs": [
-                    {
-                      "configuration": {
-                        "endian": "little"
-                      },
-                      "name": "bytes"
-                    }
-                  ],
-                  "data_type": "int64",
-                  "fill_value": 0,
-                  "node_type": "array",
-                  "shape": [],
                   "storage_transformers": [],
                   "zarr_format": 3
                 },
@@ -19284,7 +17340,6 @@
             },
             "r720m": {
               "attributes": {
-                "grid_mapping": "spatial_ref",
                 "proj:code": "EPSG:32629",
                 "spatial:bbox": [
                   600000.0,
@@ -19330,7 +17385,6 @@
                 "cld": {
                   "attributes": {
                     "coordinates": "band",
-                    "grid_mapping": "spatial_ref",
                     "proj:bbox": [
                       600000.0,
                       4490220.0,
@@ -19401,7 +17455,6 @@
                 "snw": {
                   "attributes": {
                     "coordinates": "band",
-                    "grid_mapping": "spatial_ref",
                     "proj:bbox": [
                       600000.0,
                       4490220.0,
@@ -19466,53 +17519,6 @@
                     152,
                     152
                   ],
-                  "storage_transformers": [],
-                  "zarr_format": 3
-                },
-                "spatial_ref": {
-                  "attributes": {
-                    "crs_wkt": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]",
-                    "false_easting": 500000.0,
-                    "false_northing": 0.0,
-                    "geographic_crs_name": "WGS 84",
-                    "grid_mapping_name": "transverse_mercator",
-                    "horizontal_datum_name": "World Geodetic System 1984",
-                    "inverse_flattening": 298.257223563,
-                    "latitude_of_projection_origin": 0.0,
-                    "longitude_of_central_meridian": -9.0,
-                    "longitude_of_prime_meridian": 0.0,
-                    "prime_meridian_name": "Greenwich",
-                    "projected_crs_name": "WGS 84 / UTM zone 29N",
-                    "reference_ellipsoid_name": "WGS 84",
-                    "scale_factor_at_central_meridian": 0.9996,
-                    "semi_major_axis": 6378137.0,
-                    "semi_minor_axis": 6356752.314245179,
-                    "spatial_ref": "PROJCS[\"WGS 84 / UTM zone 29N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563]],PRIMEM[\"Greenwich\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-9],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32629\"]]"
-                  },
-                  "chunk_grid": {
-                    "configuration": {
-                      "chunk_shape": []
-                    },
-                    "name": "regular"
-                  },
-                  "chunk_key_encoding": {
-                    "configuration": {
-                      "separator": "/"
-                    },
-                    "name": "default"
-                  },
-                  "codecs": [
-                    {
-                      "configuration": {
-                        "endian": "little"
-                      },
-                      "name": "bytes"
-                    }
-                  ],
-                  "data_type": "int64",
-                  "fill_value": 0,
-                  "node_type": "array",
-                  "shape": [],
                   "storage_transformers": [],
                   "zarr_format": 3
                 },
