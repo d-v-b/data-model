@@ -19,6 +19,7 @@ from eopf_geozarr.conversion.utils import (
     _resolve_asset_keys,
     extend_stac_discovery_metadata,
 )
+from eopf_geozarr.cpm.routing import check_product_type_supported
 
 BURST_1 = "S01SIWSLC_X_IW1_258175"
 BURST_2 = "S01SIWSLC_X_IW3_258176"
@@ -122,9 +123,6 @@ CPM_PRODUCT_TYPES: list[tuple[str, SType]] = [
     ("S01SIWSLC", SType.SLC),
     ("S01SEWSLC", SType.SLC),
     ("S01SWVSLC", SType.SLC),
-    ("S01SIWOCN", SType.OCN),
-    ("S01SEWOCN", SType.OCN),
-    ("S01SWVOCN", SType.OCN),
     ("S02MSIL1C", SType.L1C),
     ("S02MSIL2A", SType.L2A),
     ("S03OLCEFR", SType.EFR),
@@ -133,6 +131,14 @@ CPM_PRODUCT_TYPES: list[tuple[str, SType]] = [
     ("S03OLCLRR", SType.LRR),
     ("S03SLSRBT", SType.RBT),
     ("S03SLSLST", SType.LST),
+]
+
+#: not accepted product_types raise an error now
+INVALID_CPM_PRODUCT_TYPES: list[tuple[str, SType]] = [
+    # CPM 3.0.0 conversion of the OCN product exsits but is faulty (no conversion of S1 OCN /osw)
+    ("S01SIWOCN", SType.OCN),
+    ("S01SEWOCN", SType.OCN),
+    ("S01SWVOCN", SType.OCN),
     # no CPM 3.0.0 conversion of the FRP sample exists (CPM fails on it); spelling as the others
     ("S03SLSFRP", SType.FRP),
 ]
@@ -175,6 +181,63 @@ def test_stype_from_safe_product_path(filename: str, expected: SType) -> None:
 def test_stype_from_cpm_product_type(product_type: str, expected: SType) -> None:
     """A tree opened from a CPM store has no name: `product:type` alone decides."""
     assert SType.from_datatree(tree_with(product_type)) is expected
+
+
+_S2_L2A_ID = "S2A_MSIL2A_20251008T100041_N0511_R122_T32TQM_20251008T122613"
+
+STAC_DISCOVERY_TYPES: list[tuple[str, object, SType | None]] = [
+    *(
+        (product_type, {"properties": {"product:type": product_type}}, expected)
+        for product_type, expected in CPM_PRODUCT_TYPES
+    ),
+    ("id only", {"id": _S2_L2A_ID}, SType.L2A),
+    ("id, empty properties", {"id": _S2_L2A_ID, "properties": {}}, SType.L2A),
+    (
+        "unknown product:type, then id",
+        {"id": _S2_L2A_ID, "properties": {"product:type": "mystery"}},
+        SType.L2A,
+    ),
+    (
+        "product:type before id",
+        {"id": _S2_L2A_ID, "properties": {"product:type": "S03OLCEFR"}},
+        SType.EFR,
+    ),
+    ("non-string values", {"id": 1, "properties": {"product:type": None}}, None),
+    ("properties not a mapping", {"id": "mystery", "properties": "S02MSIL1C"}, None),
+    ("no candidates", {}, None),
+    ("not a mapping", "S02MSIL1C", None),
+    ("absent", None, None),
+]
+
+
+@pytest.mark.parametrize(
+    ("stac", "expected"),
+    [(stac, expected) for _, stac, expected in STAC_DISCOVERY_TYPES],
+    ids=[name for name, _, _ in STAC_DISCOVERY_TYPES],
+)
+def test_stype_from_stac_discovery(stac: object, expected: SType | None) -> None:
+    """`product:type` decides when it names a type; the STAC id is the fallback."""
+    assert SType.from_stac_discovery(stac) is expected
+
+
+@pytest.mark.parametrize(
+    ("product_type", "expected"),
+    INVALID_CPM_PRODUCT_TYPES,
+    ids=[p for p, _ in INVALID_CPM_PRODUCT_TYPES],
+)
+def test_stype_from_unsupported_cpm_product_type(product_type: str, expected: SType) -> None:
+    """A tree opened from a CPM store has no name: `product:type` alone decides its SType even if it is unsoupported."""
+    assert SType.from_datatree(tree_with(product_type)) is expected
+
+
+@pytest.mark.parametrize(
+    "product_type",
+    [p for p, _ in INVALID_CPM_PRODUCT_TYPES],
+)
+def test_errorraised_from_unsupported_cpm_product_type(product_type: str) -> None:
+    """Tests if the given unsupported product reallz throws an error."""
+    with pytest.raises(ValueError, match="Not supporting"):
+        check_product_type_supported(product_type=product_type)
 
 
 @pytest.mark.parametrize(("name", "expected"), CPM_SUBROOT_NAMES, ids=map(_id, CPM_SUBROOT_NAMES))
@@ -222,18 +285,19 @@ def test_unknown_product_type_falls_back_to_variable_group_keys_and_warns() -> N
     assert [entry["log_level"] for entry in logs] == ["warning"]
 
 
-@pytest.mark.parametrize("product_type", [SType.RBT, SType.FRP, SType.LST])
-def test_s3_slstr_products_are_not_extended_yet(product_type: SType) -> None:
-    """S3 SLSTR has no key rule yet: its assets stay as they are, with a warning instead of the catch-all error."""
-    attrs = stac_attrs({})
-    with capture_logs() as logs:
-        result = extend_stac_discovery_metadata(
-            {"/measurements": dataset("s1_radiance_an")}, attrs, product_type
-        )
+@pytest.mark.parametrize("product_type", [SType.FRP, SType.OCN])
+def test_which_products_are_not_extended_yet(product_type: SType) -> None:
+    """S3 SLSTR FRP and S1 OCN have no asset key rule: they reach the catch-all branch and raise `ValueError`.
 
-    assert result is attrs
-    assert attrs["stac_discovery"]["assets"] == {}
-    assert [entry["log_level"] for entry in logs] == ["warning"]
+    In normal use they never get here, because `_is_product_type_supported` already rejects them as
+    `UNSUPPORTED_PRODUCT_TYPES`.
+    """
+    attrs = stac_attrs({})
+    with pytest.raises(
+        ValueError,
+        match="until now only",
+    ):
+        extend_stac_discovery_metadata({"/measurements": dataset("blabla")}, attrs, product_type)
 
 
 @pytest.mark.parametrize("attrs", [{}, stac_attrs(None)], ids=["no_stac", "no_assets"])

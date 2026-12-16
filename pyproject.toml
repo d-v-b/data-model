@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "eopf-geozarr"
-version = "0.13.2"
+version = "0.14.0"
 description = "GeoZarr driver for ESA's EOPF CPM: convert Sentinel-1, -2 and -3 products to cloud-optimized GeoZarr (Zarr v3)"
 readme = "README.md"
 license = { text = "Apache-2.0" }
@@ -47,6 +47,8 @@ dependencies = [
     # pydantic-zarr makes breaking changes in minor releases before 1.0 (0.12 removed
     # from_zarr/to_zarr, which broke eopf-geozarr 0.13.1), so cap at the next minor.
     "pydantic-zarr>=0.12.0,<0.13",
+    # imported directly (scopes, typed metadata objects, typed_json.check)
+    "zarr-metadata>=0.9.0",
     "pydantic>=2.14.1",
     # <3.3.0: open_source_datatree uses zarr's experimental CacheStore, whose
     # location/API may change between minor releases; bump deliberately.
@@ -260,5 +262,4 @@ constraint-dependencies = [
     "pygments>=2.20.0",
     "setuptools>=84.1.0",
 ]
-
 
