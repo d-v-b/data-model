@@ -243,7 +243,7 @@ def convert_s2_optimized(
 def _planned_dataset_index(plan: AnyGroupSpec) -> dict[str, tuple[str, ...] | None]:
     """
     The planned dataset paths, each mapped to its data variable names (an
-    array that is not a coordinate or the grid mapping), with multiscale
+    array that is not a coordinate), with multiscale
     roots mapped to None — the bookkeeping the root consolidation reads,
     matching what the DataTree writer's `processed_groups` carried.
     """
@@ -256,9 +256,7 @@ def _planned_dataset_index(plan: AnyGroupSpec) -> dict[str, tuple[str, ...] | No
         names = tuple(
             name
             for name, member in spec.members.items()
-            if is_array_spec(member)
-            and name != "spatial_ref"
-            and (member.dimension_names or ()) != (name,)
+            if is_array_spec(member) and (member.dimension_names or ()) != (name,)
         )
         if names:
             index[path] = names
